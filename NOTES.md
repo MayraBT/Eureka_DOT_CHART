@@ -28,6 +28,7 @@ This is a TEKS chart and TEKS lookup for **Eureka Math TEKS Edition, Kindergarte
 3. Run `python3 assemble.py`. It needs the Carnegie template at `/home/claude/mayrabt/carnegie_dot_chart/index.html` (clone `MayraBT/Carnegie_DOT_CHART`) and writes `out/index.html`.
 4. Run `python3 combine.py out/index.html`. For grades with a dot chart (`dot_marks/`), the Full grid shows the lesson's dots with the IPC as cell shading (gold = IPC lesson TEKS, light gold = bundled), outlines cells where they differ (IPC lesson TEKS not assessed on the Exit Ticket, or an Exit Ticket TEKS the IPC doesn't list), and adds an "only lessons where the IPC and the lesson differ" filter; By lesson shows the dot chart and its Why line under the IPC TEKS. Then copy `out/index.html` to the repo root.
 5. Every view stays on the course chosen in the dropdown: run `python3 build/course_lock.py index.html` after any rebuild (safe to run twice). Teaching moves lists only the course's standards with a plain Builds on / Leads to line; Vertical alignment and Performance across grade bands show other codes as labels, not links.
+   STAAR performance with a TEKS selected shows only that TEKS, then Vertical performance with a Taught in line (lessons by course) under each related standard: run `python3 build/perf_focus.py index.html` after `course_lock.py`.
 6. Run `node test.js` with a local server on port 8765. It checks desktop and phone width, page errors and overflow.
 
 ## K–2
