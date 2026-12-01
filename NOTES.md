@@ -49,6 +49,6 @@ This is a TEKS chart and TEKS lookup for **Eureka Math TEKS Edition, Kindergarte
 - **Dallas ISD results.** 2026 only (SchoolCity Item Analysis, Assessment Level State, Grades 3–5; `build/dist.json` via `parse_dist.py`). All 96 items matched the released tests by item number, standard and points. To add 2025, run the same report for 2024-25.
 - **Public repository.** This repository is public, and lead4ward data (item percents, scaffold, vocabulary) is subject to the district's lead4ward license.
 
-Bridge: run `python3 build/bridge.py index.html eureka coord` last. Codes from the other tool's grades in Vertical alignment and Teaching moves get an "Carnegie ↗" link that opens the standard in the other tool (new tab, same audience).
+Bridge: run `python3 build/bridge.py index.html eureka coord` last. Codes from the other tool's grades in Vertical alignment and Teaching moves get an "Carnegie lookup tool ↗" link that opens the standard in the other tool (new tab, same audience).
 
 Item cards: `python3 build/item_taught.py index.html` (after `perf_focus.py`, before `bridge.py`) adds a "Where … is taught" line under each item in Items across grade bands.
