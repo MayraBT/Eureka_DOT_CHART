@@ -519,6 +519,12 @@
   #legend .grkey b{display:inline}
   #legend .grkey i.shade{display:inline-block;margin:0 4px 0 2px}
   .dotline{display:block;margin-top:4px;font-size:13px;color:var(--ink-2)}
+
+  /* course lock: vertical line in Teaching moves; vertical codes are labels */
+  .mvvert{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:6px 0 10px;font-size:14px}
+  .mvvert .mk{display:inline-block;padding:1px 7px;border:1px solid var(--line,#d5dbe5);border-radius:6px;font-size:13px;cursor:default}
+  .mvvert .note{flex-basis:100%;font-size:12.5px;color:var(--ink-2,#5b6577)}
+  .va span, .vp span.mk{cursor:default}
 </style>
 </head>
 <body>
@@ -605,7 +611,7 @@
     <div class="split">
       <div class="pane">
         <div class="filters mvf">
-          <span class="qtog" id="mvG" aria-label="Grades shown">Show: <button data-g="K" aria-pressed="false">K</button><button data-g="1" aria-pressed="false">Grade 1</button><button data-g="2" aria-pressed="false">Grade 2</button><button data-g="3" aria-pressed="false">Grade 3</button><button data-g="4" aria-pressed="false">Grade 4</button><button data-g="5" aria-pressed="false">Grade 5</button></span>
+          <span class="qtog" id="mvG" aria-label="Grades shown" hidden style="display:none">Show: <button data-g="K" aria-pressed="false">K</button><button data-g="1" aria-pressed="false">Grade 1</button><button data-g="2" aria-pressed="false">Grade 2</button><button data-g="3" aria-pressed="false">Grade 3</button><button data-g="4" aria-pressed="false">Grade 4</button><button data-g="5" aria-pressed="false">Grade 5</button></span>
           <label><input type="checkbox" id="mvR"> Readiness only</label>
           <label id="mvAlWrap" hidden><input type="checkbox" id="mvAl" checked> Only standards vertically aligned to <b id="mvAlCode"></b></label>
         </div>
@@ -651,19 +657,19 @@ function buildMoves(){
     host.appendChild(d);
   }
   if(query.trim()) movesSearch(query,true); else mvFilter();
-  if(mvSel) mvRender(mvSel); else if(!query.trim()) mvRender(null);
+  if(mvSel&&!STD.has(mvSel)) mvSel=null; if(mvSel) mvRender(mvSel); else if(!query.trim()) mvRender(null);
 }
 function mvMatch(m,w){ if(!w.length) return true; const t=(m.code+' '+m.d+' '+m.mis.map(x=>x.m).join(' ')+' '+m.cra.c+' '+m.cra.r+' '+m.cra.a).toLowerCase(); return w.every(x=>t.includes(x)); }
 function mvFilter(){
   const R=$('mvR').checked, w=mvQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const isCode=/^[k1-5]\.\d/i.test(mvQuery.trim());
-  const fam=(mvAnchor && $('mvAl').checked && !w.length) ? familyOf(mvAnchor) : null;
-  $('mvAlWrap').style.display=mvAnchor?'':'none'; $('mvAlCode').textContent=mvAnchor||'';
+  const fam=null;
+  $('mvAlWrap').style.display='none'; $('mvAlCode').textContent=mvAnchor||'';
   $('mvG').style.opacity=fam?'.45':''; $('mvG').title=fam?'Grade filter is off while showing vertically aligned standards':'';
   let n=0;
   document.querySelectorAll('#mvStrands .chip').forEach(b=>{
     const m=MOVES_IDX.get(b.dataset.code);
-    let ok=(fam ? fam.has(m.code) : (isCode||mvG.has(m.code.split('.')[0]))) && (!R||m.t==='R'||m.code===mvSel);
+    let ok=STD.has(m.code) && (!R||m.t==='R'||m.code===mvSel);
     if(ok && w.length && !fam) ok = isCode ? m.code.toLowerCase().startsWith(mvQuery.trim().toLowerCase()) : mvMatch(m,w);
     b.classList.toggle('hide',!ok); b.classList.toggle('sel',b.dataset.code===mvSel); b.classList.toggle('anchor',!!fam&&b.dataset.code===mvAnchor); if(ok) n++;
   });
@@ -672,13 +678,26 @@ function mvFilter(){
 }
 function movesSearch(raw,silent){
   mvQuery=raw; const n=mvFilter(); const q=raw.trim().toUpperCase();
-  if(MOVES_IDX.has(q)){ mvSelect(q); return; }
+  if(MOVES_IDX.has(q)){ if(STD.has(q)) mvSelect(q); else mvOutside(q); return; }
   if(silent) return;
   if(!q){ mvRender(mvSel); return; }
   if(!mvSel || document.querySelector(`#mvStrands .chip[data-code="${mvSel}"]`).classList.contains('hide'))
     $('mvDetail').innerHTML=`<p class="empty">${n?`${n} standard${n>1?'s':''} match “${esc(raw)}” — pick one on the left.`:`Nothing matches “${esc(raw)}”. Try a TEKS code (3.4K, 5.3K) or a word like fraction, area, or decimal.`}</p>`;
 }
+/* course-lock */
+function mvOutside(code){ $('mvDetail').innerHTML=`<p class="empty"><b>${esc(code)}</b> is not a standard in ${esc(COURSE.name)}. To see it, choose its grade or course in the menu at the top.</p>`; }
+function mvVert(code){
+  const fam=[...familyOf(code)], r0=gRank(gradeOf(code));
+  const by=new Map(); for(const c of fam){ const r=gRank(gradeOf(c)); if(r===r0) continue; if(!by.has(r)) by.set(r,[]); by.get(r).push(c); }
+  const lo=[...by.keys()].filter(r=>r<r0).sort((a,b)=>b-a)[0], hi=[...by.keys()].filter(r=>r>r0).sort((a,b)=>a-b)[0];
+  const txt=c=>{ for(const b of SCAF) for(const x of b.ses) if(x.code===c) return x.text||''; return ''; };
+  const lab=c=>`<span class="mk" title="${esc(txt(c))}">${c}</span>`;
+  const part=(w,r)=>r==null?'':`<span><b>${w} ${gName(gradeOf(by.get(r)[0]))}:</b> ${by.get(r).map(lab).join(' ')}</span>`;
+  const h=[part('Builds on',lo),part('Leads to',hi)].filter(Boolean).join('');
+  return h?`<p class="mvvert">${h}<span class="note">Vertical connections for reference. To work in another grade, change the menu at the top.</span></p>`:'';
+}
 function mvSelect(code){
+  if(!STD.has(code)){ mvOutside(code); return; }
   const keep=mvAnchor && $('mvAl').checked && !mvQuery.trim() && familyOf(mvAnchor).has(code);
   mvSel=code; if(!keep) mvAnchor=code; const g=code.split('.')[0];
   if(!mvG.has(g)){ mvG.add(g); mvSyncG(); }
@@ -695,6 +714,7 @@ function mvRender(code){
   const T={t1:['Tier 1','Core, whole class'],t2:['Tier 2','Small group, reteach with a model'],t3:['Tier 3','Intensive, smaller steps']};
   let h=`<p class="code">${m.code}<span class="tag ${m.t}">${TYPE_NAME[m.t]}</span><span class="tag">${MV_GNAME[code.split('.')[0]]}</span></p>
   <p class="desc">${esc(m.d)}</p>
+  ${mvVert(code)}
   <p class="mvdisc">Look-fors to understand the lesson · suggestions, not a complete list · not for evaluating teacher instruction or performance</p>
   <div class="mvact">${inCourse?`<button data-std="${code}">Open in By standard (lessons, STAAR items) →</button>`:''}<button data-print>Print this standard</button><button data-copy>Copy sentence stems</button></div>
   <div class="glance"><h4>Look-fors at a glance</h4>
@@ -944,7 +964,7 @@ function renderDetail(code){
   foldSections(host,code);
   host.querySelectorAll('.vp').forEach(el=>bindVP(el,c=>selectStd(c)));
   host.querySelectorAll('.lesson').forEach(b=>b.addEventListener('click',()=>openLesson(b.dataset.id)));
-  host.querySelectorAll('.va button[data-code]').forEach(b=>b.addEventListener('click',()=>selectStd(b.dataset.code)));
+  host.querySelectorAll('.va button[data-code]').forEach(b=>{ const x=document.createElement('span'); x.className=b.className; x.textContent=b.textContent; if(b.title) x.title=b.title; b.replaceWith(x); });
   const lb=$('lensBtn'); if(lb) lb.addEventListener('click',()=>{ setLens(lens&&lens.code===code?null:code); renderDetail(code); });
   host.querySelectorAll('table.across [data-go]').forEach(b=>b.addEventListener('click',()=>{ if(!lens||lens.code!==code) lens={code,from:COURSE.key,fam:familyOf(code)}; const v=document.querySelector('.view.on').id.slice(5); loadCourse(b.dataset.go); showView(v); window.scrollTo(0,0); }));
 }
@@ -1243,7 +1263,7 @@ function bindVP(el,onPick){
   el.querySelectorAll('[data-vy]').forEach(b=>b.addEventListener('click',()=>{ vpYear=b.dataset.vy; redraw(); }));
   el.querySelectorAll('[data-vs]').forEach(b=>b.addEventListener('click',()=>{ vpSort=b.dataset.vs; redraw().querySelector('.vpitems').scrollIntoView({block:'nearest'}); }));
   el.querySelectorAll('[data-vall]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.vall; vpAll[k]=!vpAll[k]; const n=redraw(); const c=n.querySelector(`[data-vall="${k}"]`); if(c) c.scrollIntoView({block:'nearest'}); }));
-  el.querySelectorAll('[data-vcode]').forEach(b=>b.addEventListener('click',()=>onPick(b.dataset.vcode)));
+  el.querySelectorAll('[data-vcode]').forEach(b=>{ const x=document.createElement('span'); x.className=b.className; x.textContent=b.textContent; if(b.title) x.title=b.title; b.replaceWith(x); });
   if(!box) return;
   vpFit(el);
   const det=el.closest('details'); if(det) det.addEventListener('toggle',()=>{ if(det.open) vpFit(el); });
