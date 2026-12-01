@@ -50,3 +50,5 @@ This is a TEKS chart and TEKS lookup for **Eureka Math TEKS Edition, Kindergarte
 - **Public repository.** This repository is public, and lead4ward data (item percents, scaffold, vocabulary) is subject to the district's lead4ward license.
 
 Bridge: run `python3 build/bridge.py index.html eureka coord` last. Codes from the other tool's grades in Vertical alignment and Teaching moves get an "Carnegie ↗" link that opens the standard in the other tool (new tab, same audience).
+
+Item cards: `python3 build/item_taught.py index.html` (after `perf_focus.py`, before `bridge.py`) adds a "Where … is taught" line under each item in Items across grade bands.

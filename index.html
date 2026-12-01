@@ -541,6 +541,16 @@
   a.xtool{display:inline-block;margin:0 6px 0 3px;padding:0 6px;border:1px solid var(--line,#d5dbe5);border-radius:10px;font-size:11.5px;line-height:18px;color:var(--navy,#1f3a5f);text-decoration:none;white-space:nowrap;vertical-align:middle}
   a.xtool:hover{background:var(--paper-2,#eef1f5)}
   a.xtool.inl{margin:2px 0 0 0;display:block;width:max-content}
+
+  /* item cards: where the item's TEKS is taught */
+  .vpi .vit{margin:0;padding:6px 10px 8px;border-top:1px dashed var(--line,#d5dbe5);font-size:12px}
+  .vpi .vit summary{cursor:pointer;color:var(--ink-2,#5b6577)}
+  .vpi .vit .vtc{margin:4px 0 2px}
+  .vpi .vit .vtc>div{margin:2px 0 0 4px}
+  .vpi .vit .lk,.vpi .vit .lt{font-size:12px;text-align:left}
+  .vpi p.vit.none{color:var(--ink-3,#8a93a3)}
+  .vit i.dot,.vtl i.dot{margin-right:6px}
+  .vpi .vit summary{font-size:12.5px}
 </style>
 </head>
 <body>
@@ -1186,7 +1196,7 @@ function vpItems(code,D){
         +`${d.choices?`<p class="qs">Most-chosen wrong answer: ${(d.choices.find(c=>c.hot)||{}).c||'—'} (Texas)${e&&e.w?` · ${e.w} (Dallas ISD)`:''}</p>`:''}`
         +`${d.correct?`<p class="qs">Correct answer: ${esc(d.correct)}</p>`:''}`
         +(d.img?`<img loading="lazy" alt="STAAR ${d.year} ${vpBandName(b.g)} question ${d.q}" src="${d.img}" onerror="this.outerHTML='<p class=&quot;notested&quot;>Item image not found.</p>'">`:'<p class="notested">Item image not available in the tool yet.</p>')
-        +`</div></details></div>`;
+        +`</div></details>${vpItemTaught(it.code)}</div>`;
     }
     if(its.length>4) h+=`<button class="chip vpmore" data-vall="${key}">${vpAll[key]?'Show fewer':'Show all '+its.length}</button>`;
     h+='</div>';
@@ -1280,7 +1290,7 @@ function bindVP(el,onPick){
   el.querySelectorAll('[data-vy]').forEach(b=>b.addEventListener('click',()=>{ vpYear=b.dataset.vy; redraw(); }));
   el.querySelectorAll('[data-vs]').forEach(b=>b.addEventListener('click',()=>{ vpSort=b.dataset.vs; redraw().querySelector('.vpitems').scrollIntoView({block:'nearest'}); }));
   el.querySelectorAll('[data-vall]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.vall; vpAll[k]=!vpAll[k]; const n=redraw(); const c=n.querySelector(`[data-vall="${k}"]`); if(c) c.scrollIntoView({block:'nearest'}); }));
-  el.querySelectorAll('.vtl button.lk').forEach(b=>b.addEventListener('click',()=>openLesson(b.dataset.id)));
+  el.querySelectorAll('.vtl button.lk, .vit button.lk').forEach(b=>b.addEventListener('click',()=>openLesson(b.dataset.id)));
   el.querySelectorAll('[data-vcode]').forEach(b=>{ const x=document.createElement('span'); x.className=b.className; x.textContent=b.textContent; if(b.title) x.title=b.title; b.replaceWith(x); });
   if(!box) return;
   vpFit(el);
@@ -1320,9 +1330,18 @@ function vpCourseLessons(code){
   }
   return [...groups.values()];
 }
+/* item-taught */
+function vpItemTaught(code){
+  const G=vpCourseLessons(code);
+  if(!G.length) return `<p class="vit none">Taught in: not tagged to a lesson in any course in this tool</p>`;
+  const sum=G.map(g=>`${esc(g.names.join(' · '))} · ${g.ls.length} lesson${g.ls.length>1?'s':''}`).join('; ');
+  const row=(g,x)=>{ const here=g.ks.includes(COURSE.key); const t=`<i class="dot ${x.kind}"></i>${esc(x.L.title)}`;
+    return `<div>${here?`<button class="lk" data-id="${x.L.id}">${t}</button>`:`<span class="lt">${t}</span>`} <span class="qs">${x.L.id.replace(/\./g,'·')}</span></div>`; };
+  return `<details class="vit"><summary>Where ${code} is taught: ${sum}</summary>${G.map(g=>`<div class="vtc"><b>${esc(g.names.join(' · '))}</b>${g.ks.includes(COURSE.key)?'':' <span class="qs">other course</span>'}${g.ls.map(x=>row(g,x)).join('')}</div>`).join('')}</details>`;
+}
 function vpTaught(code){
   const G=vpCourseLessons(code);
-  if(!G.length) return `<li class="vtl"><span class="qs">Taught in: not in this tool's courses</span></li>`;
+  if(!G.length) return `<li class="vtl"><span class="qs">Taught in: not tagged to a lesson in any course in this tool</span></li>`;
   const sum=G.map(g=>`${esc(g.names.join(' · '))} · ${g.ls.length} lesson${g.ls.length>1?'s':''}`).join('; ');
   const row=(g,x)=>{ const here=g.ks.includes(COURSE.key);
     const t=`<i class="dot ${x.kind}"></i>${esc(x.L.title)}`;
