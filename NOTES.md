@@ -54,3 +54,5 @@ Bridge: run `python3 build/bridge.py index.html eureka coord` last. Codes from t
 Item cards: `python3 build/item_taught.py index.html` (after `perf_focus.py`, before `bridge.py`) adds a "Where … is taught" line under each item in Items across grade bands.
 
 **Spanish sentence stems:** `python3 build/es/eureka_es.py index.html` adds the Spanish version under each student sentence stem in Teaching moves (`build/es/stems_es.json`, 1,079 stems). Eureka only.
+
+**Across grades (By standard):** `python3 build/ladder.py index.html eureka` (after course_lock.py, before bridge.py) replaces Vertical alignment and the Across grades/courses table with one ladder: each grade's related standards and the lessons that teach them, with Teacher/TIG links that open in a new tab. No Open buttons, no Follow lens.
