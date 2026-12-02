@@ -3,7 +3,7 @@
 usage: python3 combine.py out/index.html   (edits in place; run after assemble.py)
 
 Grades with a dot chart: the dot shows what the lesson does (● Exit Ticket assesses the TEKS,
-○ used in the lesson), the cell shading shows what the weekly IPC assigns (gold = IPC lesson TEKS,
+○ used in the lesson; Kindergarten: ● done on its own on the Problem Set, ○ practiced in the lesson), the cell shading shows what the weekly IPC assigns (gold = IPC lesson TEKS,
 light gold = IPC bundled). A filter shows only lessons where the two differ. Grades without a
 dot chart keep the IPC dots as before. The By lesson view adds the dot chart and its Why line.
 """
@@ -53,7 +53,7 @@ else:
   const cols=DATA.standards.filter(s=>(!$('gHideEmpty').checked || used.has(s.code))&&(!lens||lens.fam.has(s.code)));
   let html='<thead><tr><th class="lab">Lesson</th>'+cols.map(s=>`<th class="${s.type}" data-col="${s.code}" title="${esc(s.desc)}"><span>${s.code}</span></th>`).join('')+'</tr></thead><tbody>';
   let curM=0;
-  const IPCN={F:'IPC lesson TEKS',O:'IPC bundled TEKS'}, DTN={F:'Exit Ticket assesses it',O:'used in the lesson, not assessed'};
+  const IPCN={F:'IPC lesson TEKS',O:'IPC bundled TEKS'}, DTN=COURSE.key==='gk'?{F:'done on its own on the Problem Set',O:'practiced in the lesson only'}:{F:'Exit Ticket assesses it',O:'used in the lesson, not assessed'};
   for(const L of lessons){
     if(L.m!==curM){ curM=L.m; html+=`<tr class="modhead"><th colspan="${cols.length+1}"><span class="mh">Module ${L.m}: ${esc(MOD.get(L.m).name)}</span></th></tr>`; }
     const [ipc,dt,has]=cellsOf(L);
@@ -73,7 +73,7 @@ else:
 # key: IPC dots as before; grades with a dot chart add how the Full grid reads
 rep('<span><i class="dot"></i>bundled standard on the weekly IPC</span>',
     '<span><i class="dot"></i>bundled standard on the weekly IPC</span>'
-    "${DOTS[COURSE.key]?'<span class=\"sep\" aria-hidden=\"true\"></span><span class=\"grkey\"><b>Full grid:</b> dots show the lesson (● Exit Ticket assesses it, ○ used in the lesson); shading shows the IPC (<i class=\"shade F\"></i>lesson TEKS <i class=\"shade\"></i>bundled); dashed outline = they differ</span>':''}")
+    "${DOTS[COURSE.key]?'<span class=\"sep\" aria-hidden=\"true\"></span><span class=\"grkey\"><b>Full grid:</b> dots show the lesson ('+(COURSE.key==='gk'?'● done on its own on the Problem Set, ○ practiced in the lesson':'● Exit Ticket assesses it, ○ used in the lesson')+'); shading shows the IPC (<i class=\"shade F\"></i>lesson TEKS <i class=\"shade\"></i>bundled); dashed outline = they differ</span>':''}")
 css = '''
   /* dot chart + IPC on the Full grid */
   table.grid td.ipcF{box-shadow:inset 0 0 0 40px rgba(242,183,5,.55)}

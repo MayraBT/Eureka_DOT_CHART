@@ -1,0 +1,246 @@
+{
+ "M5.L1": {
+  "F": [
+   "K.2C"
+  ],
+  "O": [
+   "K.2A"
+  ],
+  "why": "Problem Set: circle the groups that have 10 ones (count piles of ten)."
+ },
+ "M5.L2": {
+  "F": [
+   "K.2C"
+  ],
+  "O": [
+   "K.2B"
+  ],
+  "why": "Problem Set: touch and count 10 things in sets of 11–20 and write ‘10 ones and __ ones’."
+ },
+ "M5.L3": {
+  "F": [
+   "K.2C"
+  ],
+  "O": [
+   "K.2B"
+  ],
+  "why": "Problem Set: count and circle 10 things, tell how many as 10 ones and some more ones."
+ },
+ "M5.L4": {
+  "F": [
+   "K.2C"
+  ],
+  "O": [
+   "K.2A",
+   "K.2B"
+  ],
+  "why": "Problem Set: draw 10 ones and some ones, whisper counting the Say Ten way to 19."
+ },
+ "M5.L5": {
+  "F": [
+   "K.2B",
+   "K.2C"
+  ],
+  "O": [
+   "K.2A"
+  ],
+  "why": "Problem Set: circle 10, count the Say Ten way and match the set to its numeral to 20."
+ },
+ "M5.L6": {
+  "F": [
+   "K.2B"
+  ],
+  "O": [
+   "K.2C"
+  ],
+  "why": "Problem Set: write and draw teen numbers with Hide Zero cards."
+ },
+ "M5.L7": {
+  "F": [
+   "K.2B"
+  ],
+  "O": [
+   "K.2I"
+  ],
+  "why": "Problem Set: show teen numbers with Hide Zero or 5-group cards and write each as a number bond (10 and some ones)."
+ },
+ "M5.L8": {
+  "F": [
+   "K.2B"
+  ],
+  "O": [
+   "K.2C",
+   "K.2D"
+  ],
+  "why": "Problem Set: show teen numbers as 10 ones and some ones with 5-group drawings and Hide Zero cards."
+ },
+ "M5.L9": {
+  "F": [
+   "K.2B"
+  ],
+  "O": [
+   "K.2D"
+  ],
+  "why": "Problem Set: draw teen numbers in 10-frames, filling one 10-frame first; circle 10 ones."
+ },
+ "M5.L10": {
+  "F": [
+   "K.2D"
+  ],
+  "O": [
+   "K.2C"
+  ],
+  "why": "Problem Set has pictures only; the Exit Ticket: draw the beads from a Rekenrek to 20 and tell how many."
+ },
+ "M5.L11": {
+  "F": [
+   "K.2B",
+   "K.2F"
+  ],
+  "O": [
+   "K.2A"
+  ],
+  "why": "Problem Set: count, color and write numbers 11 to 20 in towers growing by 1."
+ },
+ "M5.L12": {
+  "F": [
+   "K.2B",
+   "K.2F"
+  ],
+  "O": [
+   "K.2A"
+  ],
+  "why": "Problem Set: count, color and write numbers 20 to 11 in towers shrinking by 1; count down."
+ },
+ "M5.L13": {
+  "F": [
+   "K.2A",
+   "K.2C"
+  ],
+  "O": [
+   "K.2G"
+  ],
+  "why": "Problem Set: count up on a number path and write the missing numbers to 20."
+ },
+ "M5.L14": {
+  "F": [
+   "K.2C",
+   "K.2B"
+  ],
+  "O": [],
+  "why": "Problem Set: whisper count up to 20 objects in a circle and write the number."
+ },
+ "M5.L15": {
+  "F": [
+   "K.5A"
+  ],
+  "O": [],
+  "why": "Problem Set: count up by tens to 100 and down by tens, writing the numbers."
+ },
+ "M5.L16": {
+  "F": [
+   "K.5A",
+   "K.2A"
+  ],
+  "O": [],
+  "why": "Problem Set: count up or down by 1s within a ten on number paths."
+ },
+ "M5.L17": {
+  "F": [
+   "K.5A"
+  ],
+  "O": [
+   "K.2A"
+  ],
+  "why": "Problem Set: touch and count dots by ones across tens through 40."
+ },
+ "M5.L18": {
+  "F": [
+   "K.5A"
+  ],
+  "O": [],
+  "why": "Problem Set: whisper count dots by 1s to 100 and say the last number in each row (teacher-directed)."
+ },
+ "M5.L19": {
+  "F": [
+   "K.2B"
+  ],
+  "O": [
+   "K.2C"
+  ],
+  "why": "Problem Set: show numbers on a Rekenrek, write how many and circle the teen number inside. Optional lesson."
+ },
+ "M5.L20": {
+  "F": [
+   "K.2I"
+  ],
+  "O": [
+   "K.2B"
+  ],
+  "why": "Problem Set: fill in teen number bonds (10 and some ones) and write a matching addition sentence. Teen numbers go past the K.2I limit of 10."
+ },
+ "M5.L21": {
+  "F": [
+   "K.2I"
+  ],
+  "O": [
+   "K.2B"
+  ],
+  "why": "Problem Set: model teen numbers with cubes on a number bond mat and complete the bonds and sentences, finding a hidden part."
+ },
+ "M5.L22": {
+  "F": [
+   "K.2H"
+  ],
+  "O": [
+   "K.2G",
+   "K.2C"
+  ],
+  "why": "No Problem Set; the Exit Ticket: count and write teen numbers and circle more or less."
+ },
+ "M5.L23": {
+  "F": [
+   "K.2I"
+  ],
+  "O": [
+   "K.3B",
+   "K.2B"
+  ],
+  "why": "Problem Set: 5 apples in a bag and 10 in a bowl; draw, write a number bond and addition sentence for 15."
+ },
+ "M5.L24": {
+  "F": [],
+  "O": [
+   "K.2B",
+   "K.2I"
+  ],
+  "why": "Culminating task (no Problem Set): show teen numbers as 10 ones and some ones in different ways."
+ },
+ "M5.L25": {
+  "F": [
+   "K.9B"
+  ],
+  "O": [
+   "K.9A",
+   "K.2I"
+  ],
+  "why": "No Problem Set; the Exit Ticket: Jen gets 5 dollars as a gift and earns 4 at work; label gift and income in a number bond."
+ },
+ "M5.L26": {
+  "F": [
+   "K.9A"
+  ],
+  "O": [
+   "K.9C",
+   "K.2I"
+  ],
+  "why": "Problem Set: solve stories about people who work at jobs (cars fixed, books sold) with number bonds."
+ },
+ "M5.L27": {
+  "F": [
+   "K.9D"
+  ],
+  "O": [],
+  "why": "Problem Set: draw a square around the needs and circle the wants."
+ }
+}

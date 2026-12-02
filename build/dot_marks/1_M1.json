@@ -1,0 +1,344 @@
+{
+ "M1.L1": {
+  "F": [
+   "1.2A"
+  ],
+  "O": [
+   "1.3D"
+  ],
+  "why": "Exit Ticket: make a number bond for pictures that shows 5 as one part (embedded 5-groups)."
+ },
+ "M1.L2": {
+  "F": [
+   "1.2A"
+  ],
+  "O": [
+   "1.3D"
+  ],
+  "why": "Exit Ticket: circle 2 parts you see in a picture and make a matching number bond."
+ },
+ "M1.L3": {
+  "F": [
+   "1.2A",
+   "1.3D"
+  ],
+  "O": [],
+  "why": "Exit Ticket: how many objects, draw one more in the 5-group, how many now."
+ },
+ "M1.L4": {
+  "F": [
+   "1.3C",
+   "1.3D"
+  ],
+  "O": [
+   "1.5G"
+  ],
+  "why": "Exit Ticket: show different ways to make 6 by shading some circles."
+ },
+ "M1.L5": {
+  "F": [
+   "1.3D",
+   "1.5D"
+  ],
+  "O": [
+   "1.5G"
+  ],
+  "why": "Exit Ticket: color two dice that make 7 and fill in the number bond and number sentences."
+ },
+ "M1.L6": {
+  "F": [
+   "1.3D"
+  ],
+  "O": [
+   "1.5G"
+  ],
+  "why": "Exit Ticket: fill in the missing part of a number bond, count on to the total, write 2 addition sentences."
+ },
+ "M1.L7": {
+  "F": [
+   "1.3D"
+  ],
+  "O": [
+   "1.3C"
+  ],
+  "why": "Exit Ticket: circle pairs of numbers that make 9; complete number bonds 2 ways."
+ },
+ "M1.L8": {
+  "F": [
+   "1.3C"
+  ],
+  "O": [
+   "1.3D"
+  ],
+  "why": "Exit Ticket: color the partners that make 10."
+ },
+ "M1.L9": {
+  "F": [
+   "1.3B",
+   "1.5D"
+  ],
+  "O": [
+   "1.3E"
+  ],
+  "why": "Exit Ticket: Ben has 3 red balls and gets 5 green; draw and write a number sentence."
+ },
+ "M1.L10": {
+  "F": [
+   "1.3B",
+   "1.5D"
+  ],
+  "O": [],
+  "why": "Exit Ticket: 3 large and 4 small balls; draw the story and match it to 5-group tiles."
+ },
+ "M1.L11": {
+  "F": [
+   "1.3B",
+   "1.5F"
+  ],
+  "O": [
+   "1.5D"
+  ],
+  "why": "Exit Ticket: draw more bears so Jen has 8; write a number sentence for how many were drawn (add to, change unknown)."
+ },
+ "M1.L12": {
+  "F": [
+   "1.3B",
+   "1.5F"
+  ],
+  "O": [
+   "1.3D"
+  ],
+  "why": "Exit Ticket: Bob caught 5, John caught some, 7 in all; count on and write a number sentence."
+ },
+ "M1.L13": {
+  "F": [
+   "1.3F"
+  ],
+  "O": [
+   "1.5D"
+  ],
+  "why": "Exit Ticket: tell a math story for each number sentence by drawing a picture."
+ },
+ "M1.L14": {
+  "F": [
+   "1.3D"
+  ],
+  "O": [
+   "1.3E"
+  ],
+  "why": "Exit Ticket: count on up to 3 to solve number sentences."
+ },
+ "M1.L15": {
+  "F": [
+   "1.3D",
+   "1.3E"
+  ],
+  "O": [],
+  "why": "Exit Ticket: use a picture to add and show the shortcut (counting on)."
+ },
+ "M1.L16": {
+  "F": [
+   "1.5F",
+   "1.3E"
+  ],
+  "O": [
+   "1.3D"
+  ],
+  "why": "Exit Ticket: solve missing addend sentences and tell whether you counted on or just knew."
+ },
+ "M1.L17": {
+  "F": [
+   "1.5E"
+  ],
+  "O": [],
+  "why": "Exit Ticket: make pictures equal and connect them with = to make true number sentences; shade equal dominoes."
+ },
+ "M1.L18": {
+  "F": [
+   "1.5E"
+  ],
+  "O": [],
+  "why": "Exit Ticket: find two ways to fix each number sentence to make it true."
+ },
+ "M1.L19": {
+  "F": [
+   "1.5G"
+  ],
+  "O": [
+   "1.5D"
+  ],
+  "why": "Exit Ticket: write number sentences with the parts in a different order (commutative property)."
+ },
+ "M1.L20": {
+  "F": [
+   "1.5G",
+   "1.3D"
+  ],
+  "O": [],
+  "why": "Exit Ticket: circle the larger part and write the number sentence starting with it."
+ },
+ "M1.L21": {
+  "F": [
+   "1.3D"
+  ],
+  "O": [],
+  "why": "Exit Ticket: write the double and double plus 1 number sentence for each 5-group card."
+ },
+ "M1.L22": {
+  "F": [
+   "1.3D"
+  ],
+  "O": [
+   "1.5G"
+  ],
+  "why": "Exit Ticket: fill in the missing addends on an addition chart."
+ },
+ "M1.L23": {
+  "F": [
+   "1.3C"
+  ],
+  "O": [
+   "1.3D"
+  ],
+  "why": "Exit Ticket: circle the boxes on an addition chart that total 10; X the ones that total 8."
+ },
+ "M1.L24": {
+  "F": [
+   "1.3D"
+  ],
+  "O": [],
+  "why": "Exit Ticket: solve facts and color by strategy (doubles, +1, +2, doubles +1)."
+ },
+ "M1.L25": {
+  "F": [
+   "1.3B",
+   "1.5F"
+  ],
+  "O": [
+   "1.5D"
+  ],
+  "why": "Exit Ticket: 6 cans of soup Monday, some more Tuesday, total given; complete the number bond and sentences, color the unknown."
+ },
+ "M1.L26": {
+  "F": [
+   "1.3D"
+  ],
+  "O": [
+   "1.5F"
+  ],
+  "why": "Exit Ticket: use the number path to solve 7 − 5, 9 − 2, 10 − 3 by counting on; write the addition sentence used."
+ },
+ "M1.L27": {
+  "F": [
+   "1.3E"
+  ],
+  "O": [
+   "1.3D"
+  ],
+  "why": "Exit Ticket: decide whether to count back or count on for 7 − 6 and explain with a math drawing."
+ },
+ "M1.L28": {
+  "F": [
+   "1.3B",
+   "1.5D"
+  ],
+  "O": [],
+  "why": "Exit Ticket: 9 kites, 3 caught in trees; make a math drawing to solve (take from)."
+ },
+ "M1.L29": {
+  "F": [
+   "1.3B",
+   "1.5D"
+  ],
+  "O": [
+   "1.5F"
+  ],
+  "why": "Exit Ticket: 9 players, 7 on the bench, how many are not; make a math drawing (take apart)."
+ },
+ "M1.L30": {
+  "F": [
+   "1.3B",
+   "1.5F"
+  ],
+  "O": [
+   "1.5D"
+  ],
+  "why": "Exit Ticket: Toby finds 6 shells, then some more, 9 in all; picture number bond to solve."
+ },
+ "M1.L31": {
+  "F": [
+   "1.3B",
+   "1.5F"
+  ],
+  "O": [
+   "1.5D"
+  ],
+  "why": "Exit Ticket: Deb blows up 9 balloons, some popped; drawing, number sentence and number bond (change unknown)."
+ },
+ "M1.L32": {
+  "F": [
+   "1.3B",
+   "1.5D"
+  ],
+  "O": [
+   "1.5F"
+  ],
+  "why": "Exit Ticket: Glenn has 9 pens, 5 black, the rest blue; make a math drawing and solve."
+ },
+ "M1.L33": {
+  "F": [
+   "1.3D"
+  ],
+  "O": [
+   "1.3E"
+  ],
+  "why": "Exit Ticket: complete subtraction sentences for 0 less and 1 less."
+ },
+ "M1.L34": {
+  "F": [
+   "1.3D"
+  ],
+  "O": [],
+  "why": "Exit Ticket: make 5-group drawings for n − n and n − (n − 1)."
+ },
+ "M1.L35": {
+  "F": [
+   "1.3D",
+   "1.3E"
+  ],
+  "O": [],
+  "why": "Exit Ticket: solve subtraction using fives and doubles, make a number bond and tell the strategy."
+ },
+ "M1.L36": {
+  "F": [
+   "1.3D"
+  ],
+  "O": [],
+  "why": "Exit Ticket: fill in the missing part from 10 and write the 2 related subtraction sentences."
+ },
+ "M1.L37": {
+  "F": [
+   "1.3D"
+  ],
+  "O": [],
+  "why": "Exit Ticket: fill in the missing part from 9 and write the 2 related subtraction sentences."
+ },
+ "M1.L38": {
+  "F": [
+   "1.3D"
+  ],
+  "O": [
+   "1.5G"
+  ],
+  "why": "Exit Ticket: write the related number sentences for number bonds (addition chart for subtraction)."
+ },
+ "M1.L39": {
+  "F": [
+   "1.3D"
+  ],
+  "O": [
+   "1.5G"
+  ],
+  "why": "Exit Ticket: write the fact family for number bonds."
+ }
+}

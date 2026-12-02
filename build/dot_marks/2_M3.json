@@ -1,0 +1,169 @@
+{
+ "M3.L1": {
+  "F": [
+   "2.2A"
+  ],
+  "O": [],
+  "why": "Exit Ticket: match 10 ones = 1 ten, 10 tens = 1 hundred, 10 hundreds = 1 thousand; count bundles."
+ },
+ "M3.L2": {
+  "F": [
+   "2.2A"
+  ],
+  "O": [
+   "2.2C"
+  ],
+  "why": "Exit Ticket: how many straws in bundles of hundreds, tens and ones; count from 96 up using tens and ones."
+ },
+ "M3.L3": {
+  "F": [
+   "2.2A"
+  ],
+  "O": [
+   "2.2C"
+  ],
+  "why": "Exit Ticket: match number ranges to the units you would count them with (ones, tens, hundreds)."
+ },
+ "M3.L4": {
+  "F": [
+   "2.2B"
+  ],
+  "O": [
+   "2.2A"
+  ],
+  "why": "Exit Ticket: value of the 6 on Hide Zero cards; another way to write 5 ones 3 tens."
+ },
+ "M3.L5": {
+  "F": [
+   "2.2B"
+  ],
+  "O": [],
+  "why": "Exit Ticket: write expanded numbers in standard form and standard numbers in expanded form."
+ },
+ "M3.L6": {
+  "F": [
+   "2.2B"
+  ],
+  "O": [],
+  "why": "Exit Ticket: write 342 in word form; write word and unit forms in standard form."
+ },
+ "M3.L7": {
+  "F": [
+   "2.2B"
+  ],
+  "O": [
+   "2.2A"
+  ],
+  "why": "Exit Ticket: write the total value of $1, $10 and $100 bills in standard and expanded form."
+ },
+ "M3.L8": {
+  "F": [
+   "2.2A",
+   "2.2E"
+  ],
+  "O": [],
+  "why": "Exit Ticket: Jeremy counted from $280 to $435; show the ones, tens and hundreds jumps on a number line."
+ },
+ "M3.L9": {
+  "F": [
+   "2.2A"
+  ],
+  "O": [],
+  "why": "Exit Ticket: how many $10 bills equal a $1,000 bill; explain a strategy."
+ },
+ "M3.L10": {
+  "F": [
+   "2.2B"
+  ],
+  "O": [
+   "2.2A"
+  ],
+  "why": "Exit Ticket: tell the value of numbers shown with place value disks and complete sentences."
+ },
+ "M3.L11": {
+  "F": [
+   "2.2A"
+  ],
+  "O": [],
+  "why": "Exit Ticket: match equivalent values (10 ones = 1 ten…) and draw disks to change units."
+ },
+ "M3.L12": {
+  "F": [
+   "2.2B",
+   "2.2E"
+  ],
+  "O": [
+   "2.2A"
+  ],
+  "why": "Exit Ticket: draw place value disks for 560 and 506; draw labeled jumps on a number line."
+ },
+ "M3.L13": {
+  "F": [
+   "2.2A",
+   "2.2B"
+  ],
+  "O": [],
+  "why": "Exit Ticket: draw 241 with hundreds, tens and ones and another way with more than 9 tens; write the forms."
+ },
+ "M3.L14": {
+  "F": [
+   "2.2A"
+  ],
+  "O": [],
+  "why": "Exit Ticket: explain a strategy for a problem with more than 9 groups of ten (pencils)."
+ },
+ "M3.L15": {
+  "F": [
+   "2.2D"
+  ],
+  "O": [
+   "2.2B"
+  ],
+  "why": "Exit Ticket: write >, < or = for numbers in different forms (499 and 500, 703 and seven hundred three)."
+ },
+ "M3.L16": {
+  "F": [
+   "2.2D"
+  ],
+  "O": [
+   "2.2A"
+  ],
+  "why": "Exit Ticket: draw 142 two ways with place value disks and compare with >, < or =."
+ },
+ "M3.L17": {
+  "F": [
+   "2.2D"
+  ],
+  "O": [
+   "2.2B"
+  ],
+  "why": "Exit Ticket: order numbers in different forms from least to greatest. Optional lesson."
+ },
+ "M3.L18": {
+  "F": [
+   "2.7B"
+  ],
+  "O": [
+   "2.2C"
+  ],
+  "why": "Exit Ticket: 10 more than 239, 100 less than 524, __ more than 352 is 362."
+ },
+ "M3.L19": {
+  "F": [
+   "2.7B"
+  ],
+  "O": [
+   "2.2C"
+  ],
+  "why": "Exit Ticket: 1 more than 209 and other changes that cross a hundred."
+ },
+ "M3.L20": {
+  "F": [
+   "2.7B"
+  ],
+  "O": [
+   "2.2C"
+  ],
+  "why": "Exit Ticket: complete patterns counting up and down by 1, 10 and 100."
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "M6.L1": {
+  "F": [
+   "K.6F"
+  ],
+  "O": [
+   "K.6D",
+   "K.6A"
+  ],
+  "why": "Problem Set: follow ordinal directions to draw lines with a ruler to finish triangles and squares and color the corners."
+ },
+ "M6.L2": {
+  "F": [
+   "K.6F",
+   "K.6A"
+  ],
+  "O": [
+   "K.6D"
+  ],
+  "why": "Problem Set: use a ruler to draw 3 different triangles, 2 different rectangles and a hexagon."
+ },
+ "M6.L3": {
+  "F": [
+   "K.6C"
+  ],
+  "O": [
+   "K.6B",
+   "K.6F"
+  ],
+  "why": "Problem Set: trace circles and a rectangle, cut and fold them into a cylinder (and squares into a cube)."
+ },
+ "M6.L4": {
+  "F": [],
+  "O": [
+   "K.6A"
+  ],
+  "why": "Problem Set: circle the 2nd truck, draw an X on the 9th, and so on. Ordinal numbers are not a Kindergarten TEKS."
+ },
+ "M6.S5-1": {
+  "F": [
+   "K.8B",
+   "K.8C"
+  ],
+  "O": [
+   "K.6F"
+  ],
+  "why": "No Problem Set; the Exit Ticket: make a shape from 4 pattern blocks, group like blocks and put them on a real-object graph."
+ },
+ "M6.L5": {
+  "F": [
+   "K.6F"
+  ],
+  "O": [
+   "K.6A"
+  ],
+  "why": "Problem Set: choose 4 pattern blocks to make a new shape; a partner makes a different shape with the same blocks."
+ },
+ "M6.L6": {
+  "F": [
+   "K.6F"
+  ],
+  "O": [
+   "K.6A",
+   "K.6D"
+  ],
+  "why": "Problem Set: trace 2 ways to fill each shape with pattern blocks and tell how many shapes were used."
+ },
+ "M6.L7": {
+  "F": [
+   "K.6F"
+  ],
+  "O": [
+   "K.6A"
+  ],
+  "why": "Problem Set: glue cut-up rectangle puzzles back into frames and draw the shapes made by cutting."
+ },
+ "M6.L8": {
+  "F": [],
+  "O": [
+   "K.6A",
+   "K.6F",
+   "K.2B"
+  ],
+  "why": "Culminating year-end project (no Problem Set): review selected topics."
+ }
+}

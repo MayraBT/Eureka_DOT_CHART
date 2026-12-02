@@ -1,0 +1,130 @@
+{
+ "M8.L1": {
+  "F": [
+   "2.8C"
+  ],
+  "O": [],
+  "why": "Exit Ticket: which shape has the most sides, which has 3 fewer sides (describe shapes by attributes)."
+ },
+ "M8.L2": {
+  "F": [
+   "2.8C"
+  ],
+  "O": [],
+  "why": "Exit Ticket: count sides and angles to name each polygon."
+ },
+ "M8.L3": {
+  "F": [
+   "2.8A"
+  ],
+  "O": [],
+  "why": "Exit Ticket: draw a five-sided polygon with a straightedge from given attributes."
+ },
+ "M8.L4": {
+  "F": [
+   "2.8C"
+  ],
+  "O": [
+   "2.8A"
+  ],
+  "why": "Exit Ticket: trace parallel sides and box the square angles on quadrilaterals."
+ },
+ "M8.L5": {
+  "F": [
+   "2.8B"
+  ],
+  "O": [],
+  "why": "Exit Ticket: label the faces, edges and vertices of a rectangular prism; explain why a cylinder is not a prism."
+ },
+ "M8.L6": {
+  "F": [
+   "2.8D"
+  ],
+  "O": [
+   "2.8C"
+  ],
+  "why": "Exit Ticket: make two new polygons from tangram pieces, draw and name them."
+ },
+ "M8.L7": {
+  "F": [
+   "2.3D"
+  ],
+  "O": [
+   "2.3A"
+  ],
+  "why": "Exit Ticket: circle the shapes that show thirds and fourths. Thirds are not in the Grade 2 TEKS (halves, fourths, eighths)."
+ },
+ "M8.L8": {
+  "F": [
+   "2.8E"
+  ],
+  "O": [
+   "2.3A"
+  ],
+  "why": "Exit Ticket: name the pattern block that covers half a rectangle; draw blocks that cover a shape (equal shares)."
+ },
+ "M8.L9": {
+  "F": [
+   "2.3D"
+  ],
+  "O": [
+   "2.3A"
+  ],
+  "why": "Exit Ticket: shade 1 half of the shapes that are split into 2 equal shares."
+ },
+ "M8.L10": {
+  "F": [
+   "2.3A"
+  ],
+  "O": [
+   "2.3B"
+  ],
+  "why": "Exit Ticket: partition and shade shapes into halves, fourths and eighths."
+ },
+ "M8.L11": {
+  "F": [
+   "2.3C"
+  ],
+  "O": [
+   "2.3A"
+  ],
+  "why": "Exit Ticket page is an image I couldn't read; judged from the lesson: count fractional parts beyond one whole with concrete models. To verify."
+ },
+ "M8.L12": {
+  "F": [
+   "2.9G"
+  ],
+  "O": [
+   "2.3A"
+  ],
+  "why": "Exit Ticket: draw the minute hand to show half-hour and quarter-hour times."
+ },
+ "M8.L13": {
+  "F": [
+   "2.9G"
+  ],
+  "O": [],
+  "why": "Exit Ticket: draw the hour and minute hands to the nearest five minutes."
+ },
+ "M8.L14": {
+  "F": [
+   "2.9G"
+  ],
+  "O": [],
+  "why": "Exit Ticket: draw hands to match a digital clock and circle a.m. or p.m."
+ },
+ "M8.L15": {
+  "F": [
+   "2.9G"
+  ],
+  "O": [],
+  "why": "Exit Ticket: use a number line from 10:00 a.m. to 11:00 a.m. to answer time questions."
+ },
+ "M8.L16": {
+  "F": [
+   "2.9G"
+  ],
+  "O": [],
+  "why": "Exit Ticket: what time Jason gets to school from a clock (nearest minute)."
+ }
+}

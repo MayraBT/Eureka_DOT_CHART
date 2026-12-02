@@ -1,0 +1,123 @@
+{
+ "M3.L1": {
+  "F": [
+   "1.7A"
+  ],
+  "O": [],
+  "why": "Exit Ticket: write longer than or shorter than to compare shoes directly. Direct comparison is the closest Grade 1 TEKS fit."
+ },
+ "M3.L2": {
+  "F": [
+   "1.7A"
+  ],
+  "O": [],
+  "why": "Exit Ticket: draw a picture to compare dolls through a third object (indirect comparison) and circle the true words."
+ },
+ "M3.L3": {
+  "F": [
+   "1.7A"
+  ],
+  "O": [
+   "1.7D"
+  ],
+  "why": "Exit Ticket: how many blocks long Kim's path is; draw a shorter path and order the paths."
+ },
+ "M3.L4": {
+  "F": [
+   "1.7B",
+   "1.7D"
+  ],
+  "O": [
+   "1.7A"
+  ],
+  "why": "Exit Ticket: the picture frame and crutch are about __ centimeter cubes long (no gaps or overlaps)."
+ },
+ "M3.L5": {
+  "F": [
+   "1.7D"
+  ],
+  "O": [
+   "1.7B",
+   "1.7A"
+  ],
+  "why": "Exit Ticket: measure items with centimeter cubes and write about __ centimeters."
+ },
+ "M3.L6": {
+  "F": [
+   "1.7D",
+   "1.3B"
+  ],
+  "O": [
+   "1.7A"
+  ],
+  "why": "Exit Ticket: order tools by length from given centimeter measurements and find how much longer (compare, difference unknown)."
+ },
+ "M3.L7": {
+  "F": [
+   "1.7C"
+  ],
+  "O": [
+   "1.7B",
+   "1.7D"
+  ],
+  "why": "Exit Ticket: measure objects with large and with small paper clips and record both in a chart."
+ },
+ "M3.L8": {
+  "F": [
+   "1.7B",
+   "1.7D"
+  ],
+  "O": [
+   "1.7C"
+  ],
+  "why": "Exit Ticket: choose one length unit, use it for all objects, and record each length."
+ },
+ "M3.L9": {
+  "F": [
+   "1.3B",
+   "1.5D"
+  ],
+  "O": [
+   "1.7D"
+  ],
+  "why": "Exit Ticket: Mona's hair is 7 cm, Claire's is 15 cm; model with cubes and find how much shorter."
+ },
+ "M3.L10": {
+  "F": [
+   "1.8C"
+  ],
+  "O": [
+   "1.8A",
+   "1.3B"
+  ],
+  "why": "Exit Ticket: answer questions from a table of student lunches."
+ },
+ "M3.L11": {
+  "F": [
+   "1.8A",
+   "1.8C"
+  ],
+  "O": [],
+  "why": "Exit Ticket: organize favorite-toy data from a chart and answer questions."
+ },
+ "M3.L12": {
+  "F": [
+   "1.8B",
+   "1.8C"
+  ],
+  "O": [
+   "1.5D"
+  ],
+  "why": "Exit Ticket: organize data from pictures with squares (no gaps), write a number sentence for the total."
+ },
+ "M3.L13": {
+  "F": [
+   "1.8C",
+   "1.3B"
+  ],
+  "O": [
+   "1.5D"
+  ],
+  "why": "Exit Ticket: answer how many in all and how many fewer from a graph of farm animals."
+ }
+}

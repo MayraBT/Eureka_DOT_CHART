@@ -1,0 +1,106 @@
+{
+ "M2.L1": {
+  "F": [
+   "K.6D"
+  ],
+  "O": [
+   "K.6A"
+  ],
+  "why": "Problem Set: find flat shapes in a picture and describe them in informal words (no names yet)."
+ },
+ "M2.L2": {
+  "F": [
+   "K.6A"
+  ],
+  "O": [
+   "K.6E",
+   "K.6F",
+   "K.8B"
+  ],
+  "why": "Problem Set: find and color the triangles, put an X on shapes that are not triangles; draw triangles. The lesson records on a picture graph."
+ },
+ "M2.L3": {
+  "F": [
+   "K.6A",
+   "K.6F"
+  ],
+  "O": [
+   "K.6E",
+   "K.8B"
+  ],
+  "why": "Problem Set: find and color rectangles, X the non-rectangles, draw rectangles."
+ },
+ "M2.L4": {
+  "F": [
+   "K.6A",
+   "K.6F"
+  ],
+  "O": [
+   "K.6E",
+   "K.8B"
+  ],
+  "why": "Problem Set: color circles and hexagons, X other shapes, draw hexagons and circles."
+ },
+ "M2.L5": {
+  "F": [],
+  "O": [
+   "K.6A"
+  ],
+  "why": "Problem Set: glue shapes by position words (above, below, beside…). Position words are not a Kindergarten TEKS."
+ },
+ "M2.L6": {
+  "F": [
+   "K.6B"
+  ],
+  "O": [
+   "K.6D"
+  ],
+  "why": "Problem Set: match real objects to solids; draw solid shapes seen in the classroom."
+ },
+ "M2.L7": {
+  "F": [
+   "K.6B"
+  ],
+  "O": [
+   "K.6E",
+   "K.8B"
+  ],
+  "why": "Problem Set: circle cylinders, cubes, cones and spheres in different colors. The lesson records on a picture graph."
+ },
+ "M2.L8": {
+  "F": [],
+  "O": [
+   "K.6B"
+  ],
+  "why": "Problem Set: paste solids above, behind, beside a train. Position words are not a Kindergarten TEKS."
+ },
+ "M2.L9": {
+  "F": [
+   "K.6E"
+  ],
+  "O": [
+   "K.6A",
+   "K.6B"
+  ],
+  "why": "Problem Set: circle flat shapes in red and solid shapes in green, in different sizes and orientations."
+ },
+ "M2.S9-1": {
+  "F": [
+   "K.8B"
+  ],
+  "O": [
+   "K.6E",
+   "K.8C"
+  ],
+  "why": "No Problem Set; judged from the lesson: sort shapes as flat or solid, then build and talk about a real-object graph."
+ },
+ "M2.L10": {
+  "F": [],
+  "O": [
+   "K.6A",
+   "K.6B",
+   "K.6E"
+  ],
+  "why": "Culminating task (no Problem Set): name, describe and sort flat and solid shapes."
+ }
+}

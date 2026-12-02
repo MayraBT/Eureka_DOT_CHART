@@ -1,0 +1,85 @@
+{
+ "M2.L1": {
+  "F": [
+   "2.9A"
+  ],
+  "O": [],
+  "why": "Exit Ticket: Sara lined up centimeter cubes to measure a paintbrush; decide if 5 cm is right (no gaps or overlaps)."
+ },
+ "M2.L2": {
+  "F": [
+   "2.9A"
+  ],
+  "O": [],
+  "why": "Exit Ticket: Matt measured an index card by iterating one centimeter cube; check his measurement."
+ },
+ "M2.L3": {
+  "F": [
+   "2.9D"
+  ],
+  "O": [
+   "2.9A"
+  ],
+  "why": "Exit Ticket: use a centimeter ruler to find the length of lines."
+ },
+ "M2.L4": {
+  "F": [
+   "2.9D",
+   "2.9E"
+  ],
+  "O": [],
+  "why": "Exit Ticket: circle cm or m for measuring a train and other objects; measure with a ruler or meter stick."
+ },
+ "M2.L5": {
+  "F": [
+   "2.9E"
+  ],
+  "O": [],
+  "why": "Exit Ticket: circle the most reasonable estimate (push pin 1 cm or 1 m; door 100 cm or 2 m)."
+ },
+ "M2.L6": {
+  "F": [
+   "2.9D",
+   "2.9E"
+  ],
+  "O": [],
+  "why": "Exit Ticket: measure lines and tell how many cm longer one is than another."
+ },
+ "M2.L7": {
+  "F": [
+   "2.9B"
+  ],
+  "O": [
+   "2.9D"
+  ],
+  "why": "Exit Ticket: measure lines with paper clips and with a centimeter ruler and compare the counts."
+ },
+ "M2.L8": {
+  "F": [
+   "2.9C",
+   "2.9E"
+  ],
+  "O": [
+   "2.2E"
+  ],
+  "why": "Exit Ticket: draw lines from 2 cm to 12 cm and from 5 cm on a ruler and find the difference (ruler as a number line)."
+ },
+ "M2.L9": {
+  "F": [
+   "2.9E",
+   "2.9D"
+  ],
+  "O": [
+   "2.4C"
+  ],
+  "why": "Exit Ticket: measure two paths with string in cm and compare with a strip diagram."
+ },
+ "M2.L10": {
+  "F": [
+   "2.9E",
+   "2.4C"
+  ],
+  "O": [],
+  "why": "Exit Ticket: Steven's 13 cm strip, cut 5 cm, gets a 16 cm strip; two-step length problem."
+ }
+}

@@ -1,0 +1,236 @@
+{
+ "M3.L1": {
+  "F": [
+   "K.7B"
+  ],
+  "O": [],
+  "why": "Problem Set: circle the longer and the shorter of each pair, with and without aligned endpoints."
+ },
+ "M3.L2": {
+  "F": [
+   "K.7B"
+  ],
+  "O": [
+   "K.7A"
+  ],
+  "why": "Problem Set: compare a paper string with objects; color the shorter ones green and the longer ones orange."
+ },
+ "M3.L3": {
+  "F": [
+   "K.7B"
+  ],
+  "O": [],
+  "why": "Problem Set: draw a picture from directions using longer than and shorter than."
+ },
+ "M3.L4": {
+  "F": [
+   "K.7B"
+  ],
+  "O": [
+   "K.2E"
+  ],
+  "why": "Problem Set: circle the shorter stick; draw sticks shorter and longer than a 5-stick."
+ },
+ "M3.L5": {
+  "F": [
+   "K.7B"
+  ],
+  "O": [
+   "K.2H"
+  ],
+  "why": "Problem Set: circle the shorter and longer stick; complete ‘My __-stick is longer than my __-stick’."
+ },
+ "M3.L6": {
+  "F": [
+   "K.7B"
+  ],
+  "O": [
+   "K.2C"
+  ],
+  "why": "Problem Set: write how many cubes are in a stick, then circle whether it is longer or shorter than an object."
+ },
+ "M3.L7": {
+  "F": [
+   "K.2I"
+  ],
+  "O": [
+   "K.7B"
+  ],
+  "why": "Problem Set: color 2 and 3 cubes and check that together they are the same length as 5; color 1 and the rest."
+ },
+ "M3.L8": {
+  "F": [
+   "K.7B"
+  ],
+  "O": [
+   "K.7A"
+  ],
+  "why": "Problem Set: circle the heavier object; draw 3 objects lighter than a chair."
+ },
+ "M3.L9": {
+  "F": [
+   "K.7B"
+  ],
+  "O": [],
+  "why": "No Problem Set; judged from the lesson: compare objects as heavier, lighter or the same on a balance scale."
+ },
+ "M3.L10": {
+  "F": [
+   "K.7B"
+  ],
+  "O": [
+   "K.2C"
+  ],
+  "why": "No Problem Set; judged from the lesson: compare an object's weight to a set of unit weights on a balance and count the units."
+ },
+ "M3.L11": {
+  "F": [
+   "K.7B"
+  ],
+  "O": [],
+  "why": "Problem Set: draw a line from each balance to the linking cubes that weigh the same."
+ },
+ "M3.L12": {
+  "F": [
+   "K.7B"
+  ],
+  "O": [],
+  "why": "No Problem Set; judged from the lesson: compare an object's weight with sets of different objects on a balance."
+ },
+ "M3.L13": {
+  "F": [
+   "K.7B"
+  ],
+  "O": [
+   "K.7A"
+  ],
+  "why": "Problem Set: talk about which containers hold more, less or about the same (capacity)."
+ },
+ "M3.L14": {
+  "F": [
+   "K.7B"
+  ],
+  "O": [],
+  "why": "No Problem Set; judged from the lesson: pour to see that the same amount of water fills different containers (conservation of volume)."
+ },
+ "M3.L15": {
+  "F": [
+   "K.7B"
+  ],
+  "O": [
+   "K.2C"
+  ],
+  "why": "No Problem Set; judged from the lesson: compare capacities using the same unit (scoops) and count them."
+ },
+ "M3.L16": {
+  "F": [
+   "K.2E"
+  ],
+  "O": [
+   "K.2G"
+  ],
+  "why": "Problem Set: draw lines to see if there is a penny for each piggy bank; draw enough apples for each plate."
+ },
+ "M3.L17": {
+  "F": [
+   "K.2G"
+  ],
+  "O": [
+   "K.2E"
+  ],
+  "why": "No Problem Set; judged from the lesson: compare sets using more than and the same as."
+ },
+ "M3.L18": {
+  "F": [
+   "K.2E",
+   "K.2G"
+  ],
+  "O": [],
+  "why": "Problem Set: count and circle the set with fewer; draw more so the sets are the same."
+ },
+ "M3.L19": {
+  "F": [
+   "K.2G"
+  ],
+  "O": [
+   "K.2B",
+   "K.7B"
+  ],
+  "why": "Problem Set: color beads to match a die, circle the longer chain and the chain with fewer beads."
+ },
+ "M3.L20": {
+  "F": [
+   "K.2G"
+  ],
+  "O": [
+   "K.2B",
+   "K.2C"
+  ],
+  "why": "Problem Set: count and write how many of each shape in a robot; color the shape that has more and less."
+ },
+ "M3.L21": {
+  "F": [
+   "K.2E"
+  ],
+  "O": [
+   "K.2C"
+  ],
+  "why": "Problem Set: count objects and draw the same number of circles; draw a set for a partner to match."
+ },
+ "M3.L22": {
+  "F": [
+   "K.2E",
+   "K.2F"
+  ],
+  "O": [
+   "K.2B"
+  ],
+  "why": "Problem Set: draw the dots rolled, then a set with 1 more, and write the number."
+ },
+ "M3.L23": {
+  "F": [
+   "K.2E",
+   "K.2F"
+  ],
+  "O": [
+   "K.2B"
+  ],
+  "why": "Problem Set: draw the dots rolled, then a set with 1 less, and write the number."
+ },
+ "M3.L24": {
+  "F": [
+   "K.2H"
+  ],
+  "O": [
+   "K.2C",
+   "K.2G"
+  ],
+  "why": "Problem Set: count each line, write how many, complete ‘__ is more than __’."
+ },
+ "M3.L25": {
+  "F": [
+   "K.2H"
+  ],
+  "O": [
+   "K.2C",
+   "K.2G"
+  ],
+  "why": "Problem Set: count each line, write how many, complete ‘__ is less than __’."
+ },
+ "M3.L26": {
+  "F": [
+   "K.2G"
+  ],
+  "O": [
+   "K.2C"
+  ],
+  "why": "Problem Set has pictures only; judged from the lesson: strategies to compare two sets."
+ },
+ "M3.L27": {
+  "F": [
+   "K.2H"
+  ],
+  "O": [],
+  "why": "No Problem Set; judged from the lesson: visualize quantities to compare two numerals."
+ }
+}

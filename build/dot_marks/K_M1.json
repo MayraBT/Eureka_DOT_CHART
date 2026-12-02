@@ -1,0 +1,354 @@
+{
+ "M1.L1": {
+  "F": [],
+  "O": [
+   "K.8A"
+  ],
+  "why": "No Problem Set: students discuss whether pairs of objects are exactly the same (attribute talk that leads into sorting)."
+ },
+ "M1.L2": {
+  "F": [],
+  "O": [
+   "K.8A"
+  ],
+  "why": "Problem Set: draw a line between two objects that are not exactly the same and describe the difference (attributes, before sorting)."
+ },
+ "M1.L3": {
+  "F": [
+   "K.8A"
+  ],
+  "O": [],
+  "why": "Problem Set: match objects with the same pattern; circle the object used together with another (classify)."
+ },
+ "M1.L4": {
+  "F": [
+   "K.8A"
+  ],
+  "O": [],
+  "why": "Problem Set: glue pictures to sort items into two given categories."
+ },
+ "M1.S4-1": {
+  "F": [
+   "K.8B"
+  ],
+  "O": [
+   "K.8A",
+   "K.8C"
+  ],
+  "why": "No Problem Set text: sort into two categories, then build and talk about a real-object graph (judged from the lesson)."
+ },
+ "M1.L5": {
+  "F": [
+   "K.8A"
+  ],
+  "O": [
+   "K.2C"
+  ],
+  "why": "Problem Set: draw lines to sort things into three categories; the lesson counts each category."
+ },
+ "M1.S5-1": {
+  "F": [
+   "K.8B"
+  ],
+  "O": [
+   "K.8A",
+   "K.8C"
+  ],
+  "why": "No Problem Set text: classify by pattern, color or shape, then build and talk about a real-object graph (judged from the lesson)."
+ },
+ "M1.L6": {
+  "F": [
+   "K.2C"
+  ],
+  "O": [
+   "K.8A"
+  ],
+  "why": "Problem Set: count and color the categories with 2, 3 and 4."
+ },
+ "M1.L7": {
+  "F": [
+   "K.2C"
+  ],
+  "O": [
+   "K.2B"
+  ],
+  "why": "Problem Set: count and color objects in rows and columns; the lesson matches counts to numeral cards."
+ },
+ "M1.L8": {
+  "F": [
+   "K.2C"
+  ],
+  "O": [
+   "K.2B",
+   "K.2D"
+  ],
+  "why": "Problem Set: count objects in 5-group and array configurations and circle the correct number."
+ },
+ "M1.L9": {
+  "F": [
+   "K.2D",
+   "K.2I"
+  ],
+  "O": [
+   "K.2C"
+  ],
+  "why": "Problem Set: count dots in linear and array configurations, circle the number, color to show hidden partners."
+ },
+ "M1.L10": {
+  "F": [
+   "K.2C",
+   "K.2I"
+  ],
+  "O": [
+   "K.2D"
+  ],
+  "why": "Problem Set: color to show hidden partners in circular and scattered sets, count and circle the total."
+ },
+ "M1.L11": {
+  "F": [
+   "K.2I"
+  ],
+  "O": [
+   "K.2C"
+  ],
+  "why": "Problem Set: count squares and draw them above the numbers to show 3 as 1 and 2."
+ },
+ "M1.L12": {
+  "F": [
+   "K.2B"
+  ],
+  "O": [
+   "K.2C"
+  ],
+  "why": "Problem Set: circle the number that tells how many, including 0."
+ },
+ "M1.L13": {
+  "F": [
+   "K.2B"
+  ],
+  "O": [
+   "K.2A",
+   "K.2C"
+  ],
+  "why": "Problem Set: write the missing numbers 0–3; count and write how many."
+ },
+ "M1.L14": {
+  "F": [
+   "K.2I"
+  ],
+  "O": [
+   "K.2B"
+  ],
+  "why": "Problem Set: color pictures to match 3 = 2 + 1 and 3 = 1 + 2."
+ },
+ "M1.L15": {
+  "F": [
+   "K.2B",
+   "K.2C"
+  ],
+  "O": [],
+  "why": "Problem Set: count and write how many (4 and 5); circle a group of four of each fruit."
+ },
+ "M1.L16": {
+  "F": [
+   "K.2I"
+  ],
+  "O": [
+   "K.2B",
+   "K.2E"
+  ],
+  "why": "Problem Set: color some squares red and some blue a different way each time; draw more to make 4 and 5."
+ },
+ "M1.L17": {
+  "F": [
+   "K.2B",
+   "K.2C"
+  ],
+  "O": [
+   "K.2F"
+  ],
+  "why": "Problem Set: draw 1 more, count the objects and write the number (to 6)."
+ },
+ "M1.L18": {
+  "F": [
+   "K.2B",
+   "K.2C"
+  ],
+  "O": [
+   "K.2D"
+  ],
+  "why": "Problem Set: color 6 beans, count dots in circular and scattered sets, write the number."
+ },
+ "M1.L19": {
+  "F": [
+   "K.2C"
+  ],
+  "O": [
+   "K.2I"
+  ],
+  "why": "Problem Set: color 5, draw 2 more, count all the circles (7)."
+ },
+ "M1.L20": {
+  "F": [
+   "K.2B",
+   "K.2C"
+  ],
+  "O": [],
+  "why": "Problem Set: color 7 beans and draw a path through them; count the dots and write the number."
+ },
+ "M1.L21": {
+  "F": [
+   "K.2C"
+  ],
+  "O": [
+   "K.2I"
+  ],
+  "why": "Problem Set: count and circle how many (8); color 5 and draw 3 more, count all."
+ },
+ "M1.L22": {
+  "F": [
+   "K.2B",
+   "K.2C"
+  ],
+  "O": [],
+  "why": "Problem Set: draw a counting path, write the total (8), circle a group of 5."
+ },
+ "M1.L23": {
+  "F": [
+   "K.2C"
+  ],
+  "O": [
+   "K.2I"
+  ],
+  "why": "Problem Set: count and circle how many (9); color 5 and draw 4 more, count all."
+ },
+ "M1.L24": {
+  "F": [
+   "K.2B",
+   "K.2C"
+  ],
+  "O": [],
+  "why": "Problem Set: draw a counting path for 9, write the total, circle a group of 5."
+ },
+ "M1.L25": {
+  "F": [
+   "K.2C"
+  ],
+  "O": [
+   "K.2B",
+   "K.2I"
+  ],
+  "why": "Problem Set: count and circle how many (10); color 5 and draw 5 more, count all."
+ },
+ "M1.L26": {
+  "F": [
+   "K.2I"
+  ],
+  "O": [
+   "K.2B",
+   "K.2C"
+  ],
+  "why": "Problem Set: draw 10 as 5 and 5 in rows, towers and parts; write how many."
+ },
+ "M1.L27": {
+  "F": [
+   "K.2B",
+   "K.2C"
+  ],
+  "O": [
+   "K.2I"
+  ],
+  "why": "Problem Set: count shapes and write how many; draw 10 things as 5 and 5."
+ },
+ "M1.L28": {
+  "F": [
+   "K.3B"
+  ],
+  "O": [
+   "K.2C",
+   "K.3A"
+  ],
+  "why": "Problem Set: listen to story problems (4 red and 2 purple flowers), color to show them and write how many."
+ },
+ "M1.L29": {
+  "F": [
+   "K.2B",
+   "K.2F"
+  ],
+  "O": [
+   "K.2C"
+  ],
+  "why": "Problem Set: count dots and write how many; draw 1 more object and write the new count."
+ },
+ "M1.L30": {
+  "F": [
+   "K.2B"
+  ],
+  "O": [
+   "K.2A",
+   "K.2F"
+  ],
+  "why": "Problem Set: color and count the steps of the math stairs, write the missing numbers."
+ },
+ "M1.L31": {
+  "F": [
+   "K.2F"
+  ],
+  "O": [
+   "K.2B"
+  ],
+  "why": "Problem Set: count circles and draw 1 more, write how many."
+ },
+ "M1.L32": {
+  "F": [
+   "K.2B",
+   "K.2F"
+  ],
+  "O": [],
+  "why": "Problem Set: draw and write the missing steps in a 1-more sequence; write the missing number and draw objects."
+ },
+ "M1.L33": {
+  "F": [
+   "K.2A"
+  ],
+  "O": [
+   "K.2B"
+  ],
+  "why": "No Problem Set; judged from the lesson: order quantities from 10 to 1 and match numerals (counting back)."
+ },
+ "M1.L34": {
+  "F": [
+   "K.2A",
+   "K.2F"
+  ],
+  "O": [],
+  "why": "Problem Set has pictures only; judged from the lesson: count down from 10 to 1 and say 1 less."
+ },
+ "M1.L35": {
+  "F": [
+   "K.2B",
+   "K.2F"
+  ],
+  "O": [
+   "K.2A"
+  ],
+  "why": "Problem Set: count squares in each tower and write how many; cross off the top square and say ‘one less is…’."
+ },
+ "M1.L36": {
+  "F": [
+   "K.2B",
+   "K.2F"
+  ],
+  "O": [],
+  "why": "Problem Set: count all the objects, then count the ones left white (1 less), writing each number."
+ },
+ "M1.L37": {
+  "F": [],
+  "O": [
+   "K.2A",
+   "K.2C",
+   "K.2F"
+  ],
+  "why": "Culminating task (no Problem Set): counting, 1 more and 1 less to 10."
+ }
+}

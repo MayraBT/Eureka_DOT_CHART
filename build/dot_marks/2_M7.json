@@ -1,0 +1,250 @@
+{
+ "M7.L1": {
+  "F": [
+   "2.10C",
+   "2.10D"
+  ],
+  "O": [
+   "2.10B"
+  ],
+  "why": "Exit Ticket: answer questions about the zoo's animals from an Animal Classification table."
+ },
+ "M7.L2": {
+  "F": [
+   "2.10B"
+  ],
+  "O": [
+   "2.10C",
+   "2.10D"
+  ],
+  "why": "Exit Ticket: make a picture graph from a Fairview Park table and answer questions."
+ },
+ "M7.S2-1": {
+  "F": [
+   "2.10B"
+  ],
+  "O": [
+   "2.10C"
+  ],
+  "why": "Exit Ticket: make a picture graph where a picture stands for more than one (favorite colors) and answer questions."
+ },
+ "M7.L3": {
+  "F": [
+   "2.10B",
+   "2.10A"
+  ],
+  "O": [
+   "2.10C"
+  ],
+  "why": "Exit Ticket: complete a bar graph from a table and answer questions; the count scale is a number line."
+ },
+ "M7.L4": {
+  "F": [
+   "2.10B",
+   "2.10C"
+  ],
+  "O": [
+   "2.10D"
+  ],
+  "why": "Exit Ticket: complete a bar graph of the bugs Jeremy counted and answer questions."
+ },
+ "M7.S4-1": {
+  "F": [
+   "2.10B"
+  ],
+  "O": [
+   "2.10C"
+  ],
+  "why": "Exit Ticket: color a bar graph with intervals of more than one (Sam's savings) and answer questions."
+ },
+ "M7.L5": {
+  "F": [
+   "2.10C"
+  ],
+  "O": [
+   "2.10B",
+   "2.10D"
+  ],
+  "why": "Exit Ticket: complete a bar graph of dimes and solve word problems from it."
+ },
+ "M7.L6": {
+  "F": [
+   "2.5A",
+   "2.5B"
+  ],
+  "O": [],
+  "why": "Exit Ticket: count or add to find the total value of groups of coins; write it with ¢ or $."
+ },
+ "M7.S6-1": {
+  "F": [
+   "2.5B"
+  ],
+  "O": [
+   "2.5A"
+  ],
+  "why": "Exit Ticket: find the value of groups of coins and write it with $ and a decimal point."
+ },
+ "M7.L7": {
+  "F": [
+   "2.5A",
+   "2.4C"
+  ],
+  "O": [],
+  "why": "Exit Ticket: Greg had 1 quarter, 1 dime and 3 nickels and found 3 more nickels; how much money."
+ },
+ "M7.L8": {
+  "F": [
+   "2.4C"
+  ],
+  "O": [],
+  "why": "Exit Ticket: Josh had $5, $10 and $1 bills and gave some away; how much is left (bills, two-step)."
+ },
+ "M7.L9": {
+  "F": [
+   "2.5A"
+  ],
+  "O": [
+   "2.5B"
+  ],
+  "why": "Exit Ticket: write two coin combinations that equal $0.88."
+ },
+ "M7.L10": {
+  "F": [
+   "2.5A",
+   "2.5B"
+  ],
+  "O": [],
+  "why": "Exit Ticket: show 36 cents and $0.74 two ways, one with the fewest coins."
+ },
+ "M7.L11": {
+  "F": [
+   "2.5B"
+  ],
+  "O": [
+   "2.4B"
+  ],
+  "why": "Exit Ticket: 100¢ − 46¢, __ + $0.64 = $1, __ + 13 cents = 100 cents."
+ },
+ "M7.L12": {
+  "F": [
+   "2.4C"
+  ],
+  "O": [
+   "2.5B"
+  ],
+  "why": "Exit Ticket: Jacob bought gum for 26 cents and a newspaper; change from $1 with the arrow way, a number bond or a strip diagram."
+ },
+ "M7.L13": {
+  "F": [
+   "2.4C"
+  ],
+  "O": [
+   "2.7C"
+  ],
+  "why": "Exit Ticket: Gary went to the store with ten-, five- and one-dollar bills; two-step problem with a strip diagram."
+ },
+ "M7.L14": {
+  "F": [
+   "2.11C",
+   "2.11A"
+  ],
+  "O": [
+   "2.4C"
+  ],
+  "why": "Exit Ticket: Kate has $40, deposits $30 and withdraws $15; RDW."
+ },
+ "M7.L15": {
+  "F": [
+   "2.11F"
+  ],
+  "O": [],
+  "why": "Exit Ticket: identify the consumer and the producer in each story."
+ },
+ "M7.L16": {
+  "F": [
+   "2.11D",
+   "2.11E"
+  ],
+  "O": [],
+  "why": "Exit Ticket: write whether Lucy is borrowing or lending in each story."
+ },
+ "M7.L17": {
+  "F": [
+   "2.9A"
+  ],
+  "O": [],
+  "why": "Exit Ticket: measure lines by iterating an inch tile; about __ inches."
+ },
+ "M7.L18": {
+  "F": [
+   "2.9D"
+  ],
+  "O": [
+   "2.4B"
+  ],
+  "why": "Exit Ticket: measure and label the sides of a shape with an inch ruler; add two side lengths."
+ },
+ "M7.L19": {
+  "F": [
+   "2.9E"
+  ],
+  "O": [
+   "2.9D"
+  ],
+  "why": "Exit Ticket: circle inch, foot or yard to measure a marker, the height of a car and other objects."
+ },
+ "M7.L20": {
+  "F": [
+   "2.9E",
+   "2.9D"
+  ],
+  "O": [],
+  "why": "Exit Ticket: estimate lengths with a mental benchmark, then measure in feet, inches or yards."
+ },
+ "M7.L21": {
+  "F": [
+   "2.9B",
+   "2.9D"
+  ],
+  "O": [],
+  "why": "Exit Ticket: measure lines in inches and centimeters to the nearest unit."
+ },
+ "M7.L22": {
+  "F": [
+   "2.9D"
+  ],
+  "O": [
+   "2.9E"
+  ],
+  "why": "Exit Ticket: measure lines in inches and complete a comparison sentence."
+ },
+ "M7.L23": {
+  "F": [
+   "2.9E",
+   "2.7C"
+  ],
+  "O": [
+   "2.4C"
+  ],
+  "why": "Exit Ticket: Jasmine's jump rope is 84 inches, Marie's is 13 inches…; strip diagram with a symbol for the unknown."
+ },
+ "M7.L24": {
+  "F": [
+   "2.2F"
+  ],
+  "O": [
+   "2.9C"
+  ],
+  "why": "Exit Ticket: find the value of the point marked by each letter on number lines."
+ },
+ "M7.L25": {
+  "F": [
+   "2.9C"
+  ],
+  "O": [
+   "2.2E",
+   "2.4B"
+  ],
+  "why": "Exit Ticket: show lengths on number lines with 20 cm units (ruler as a number line)."
+ }
+}
