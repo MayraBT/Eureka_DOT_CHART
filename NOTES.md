@@ -52,3 +52,5 @@ This is a TEKS chart and TEKS lookup for **Eureka Math TEKS Edition, Kindergarte
 Bridge: run `python3 build/bridge.py index.html eureka coord` last. Codes from the other tool's grades in Vertical alignment and Teaching moves get an "Carnegie lookup tool ↗" link that opens the standard in the other tool (new tab, same audience).
 
 Item cards: `python3 build/item_taught.py index.html` (after `perf_focus.py`, before `bridge.py`) adds a "Where … is taught" line under each item in Items across grade bands.
+
+**Spanish sentence stems:** `python3 build/es/eureka_es.py index.html` adds the Spanish version under each student sentence stem in Teaching moves (`build/es/stems_es.json`, 1,079 stems). Eureka only.
