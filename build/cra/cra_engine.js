@@ -2,7 +2,10 @@
 function craVis(code){
   const v=CRA_VIS[code]; if(!v) return '';
   let rep=''; try{ rep=v.rep(); }catch(e){ console.warn('cra',code,e); return ''; }
-  let L=v.les; if(typeof L==='string'){ const x=(DATA.lessons||[]).find(z=>z.id===L); L=x?{id:L,name:`Module ${x.m}, Topic ${x.t}, Lesson ${x.l}: ${x.title}`}:null; }
+  let L=v.les; if(typeof L==='string'||L==='auto'){ const ls=DATA.lessons||[]; const has=(z,k)=>(z.marks||[]).some(m=>m[0]===code&&(!k||m[1]===k));
+    let x=ls.find(z=>z.id===L&&has(z));
+    if(!x) x=ls.find(z=>has(z,'F'))||ls.find(z=>has(z,'I'));
+    L=x?{id:x.id,name:/Eureka/.test((typeof COURSE!=='undefined'&&COURSE.title)||'')?`${COURSE.name} Module ${x.m} Lesson ${x.l}`:x.t!==undefined?`Module ${x.m}, Topic ${x.t}, Lesson ${x.l}: ${x.title}`:x.title}:null; }
   const les=L?` <span class="crles">${L.same?'Same model as':'Taught in'} <button class="lk" data-id="${L.id}">${esc(L.name)}</button>.</span>`:'';
   return `<div class="cravis">
     <figure class="crfig"><b class="crh"><span>R</span>What it looks like</b>${rep}<figcaption>${v.cap}${les}</figcaption></figure>

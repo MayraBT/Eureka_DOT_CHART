@@ -32,7 +32,7 @@ css = '''
   .crfig .duo{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
   .crfig .duo svg{margin:0}
   .crfig figcaption{font-size:13.5px;color:var(--ink-2,#5b6577);margin-top:6px}
-  .crles .lk{font:inherit;font-size:13.5px;padding:0;border:0;background:none;color:var(--navy,#1f3a5f);text-decoration:underline;cursor:pointer;display:inline}
+  .crles .lk{font:inherit;font-size:13.5px;padding:0;border:0;background:none;color:var(--navy,#1f3a5f);text-decoration:underline;cursor:pointer;display:inline;text-align:left}
   .crwork p{margin:0 0 8px;font-size:14.5px}
   .crwork .weq{font-size:19px;margin:6px 0 4px}
   .sfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 1px;font-size:.9em}

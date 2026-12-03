@@ -1,0 +1,227 @@
+/* ---------- CRA content: Grade 4 (Eureka) ----------
+   les:'auto' names the first lesson in the course that fully covers the standard */
+(()=>{
+const rg=(a,b,s=1)=>{ const r=[]; for(let v=a;v<=b+1e-9;v+=s) r.push(Math.round(v*1000)/1000); return r; };
+const fr=d=>rg(0,d).map(k=>({v:k/d,lab:[k,d],major:k===0||k===d}));
+const two=(...a)=>`<div class="duo">${a.join('')}</div>`;
+const T=(title,steps,draw,lines=2)=>({title,steps,draw,lines});
+const B=DG.blank, {svg,line,t,circ,arrowVec,TEAL,GOLD,INK}=DG;
+const P=(deg,r,cx,cy)=>[cx+r*Math.cos(-deg*Math.PI/180),cy+r*Math.sin(-deg*Math.PI/180)];
+/* an angle as a turn: shaded part of a circle centered at the vertex */
+const turn=(deg,lab,sub)=>{ const R=78,cx=105,cy=100, [x2,y2]=P(deg,R,cx,cy), [lx,ly]=P(deg/2,R*0.52,cx,cy), [ex,ey]=P(deg,R+16,cx,cy);
+  return svg(210,sub?212:196,`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#9aa3b2" stroke-width="1.6" stroke-dasharray="5 4"/>`
+   +`<path d="M${cx} ${cy} L${cx+R} ${cy} A${R} ${R} 0 ${deg>180?1:0} 0 ${x2} ${y2} Z" fill="#cfe9e7" stroke="none"/>`
+   +line(cx,cy,cx+R+16,cy,{w:2.4})+line(cx,cy,ex,ey,{w:2.4})+circ(cx,cy,3.5,{f:INK,s:INK})+t(lx,ly+5,lab,{fs:14,b:true,c:TEAL})+(sub?t(cx,206,sub,{fs:13.5,b:true}):'')); };
+/* a protractor reading */
+const prot=(deg,o={})=>{ const R=150,cx=180,cy=176; let g=`<path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R} ${cy} Z" fill="#f4f8fb" stroke="${INK}" stroke-width="1.8"/>`;
+  for(let d=0;d<=180;d+=5){ const L=d%30===0?16:d%10===0?11:6, [a,b]=P(d,R,cx,cy), [c,e]=P(d,R-L,cx,cy); g+=line(a,b,c,e,{w:d%10?1:1.4}); if(d%30===0){ const [x,y]=P(d,R-30,cx,cy); g+=t(x,y+(d%180===0?-8:4),d,{fs:11.5,c:'#5b6577'}); } }
+  const [x2,y2]=P(deg,R+26,cx,cy), [lx,ly]=P(deg/2,58,cx,cy);
+  g+=`<path d="M${cx+44} ${cy} A44 44 0 0 0 ${P(deg,44,cx,cy).join(' ')}" fill="none" stroke="${GOLD}" stroke-width="2.4"/>`;
+  g+=line(cx,cy,cx+R+26,cy,{c:TEAL,w:3})+line(cx,cy,x2,y2,{c:TEAL,w:3})+circ(cx,cy,4,{f:INK,s:INK})+t(lx+(deg>120?10:0),ly+5,o.lab||deg+'°',{fs:15,b:true,c:GOLD});
+  if(o.vertex) g+=t(cx,cy+20,o.vertex,{fs:14,b:true});
+  return svg(cx+R+40,cy+(o.vertex?28:12),g); };
+/* two adjacent angles that share a vertex and a ray */
+const adj=(a,whole,labs)=>{ const cx=40,cy=200,R=180; let g=line(cx,cy,cx+R,cy,{w:2.4})+line(cx,cy,...P(a,R,cx,cy),{w:2.4})+line(cx,cy,...P(whole,R,cx,cy),{w:2.4})+circ(cx,cy,3.5,{f:INK,s:INK});
+  g+=`<path d="M${cx+56} ${cy} A56 56 0 0 0 ${P(a,56,cx,cy).join(' ')}" fill="none" stroke="${TEAL}" stroke-width="2.4"/>`+`<path d="M${P(a,72,cx,cy).join(' ')} A72 72 0 0 0 ${P(whole,72,cx,cy).join(' ')}" fill="none" stroke="${GOLD}" stroke-width="2.4"/>`;
+  if(whole===90) g+=`<path d="M${cx+14} ${cy} L${cx+14} ${cy-14} L${cx} ${cy-14}" fill="none" stroke="${INK}" stroke-width="1.6"/>`;
+  const [x1,y1]=P(a/2,88,cx,cy), [x3,y3]=P((a+whole)/2,100,cx,cy); g+=t(x1+6,y1+5,labs[0],{a:'start',fs:15,b:true,c:TEAL})+t(x3,y3+5,labs[1],{fs:15,b:true,c:GOLD});
+  return svg(cx+R+30,cy+16,g); };
+/* points, lines, segments, rays, angles, parallel and perpendicular lines */
+const figs=()=>{ let g=''; const dot=(x,y)=>circ(x,y,4.5,{f:INK,s:INK}), ah=(x,y,dx,dy)=>arrowVec(x,y,dx,dy,INK,10);
+  const cell=(i,j,name,note,body)=>{ const x=10+i*155, y=14+j*160; g+=`<g transform="translate(${x} ${y})">${body}</g>`+t(x+70,y+122,name,{fs:14,b:true})+t(x+70,y+140,note,{fs:13,c:TEAL,b:true}); };
+  cell(0,0,'point','point A',dot(70,50)+t(82,44,'A',{a:'start',fs:14,b:true}));
+  cell(1,0,'line','line AB',line(10,50,130,50,{w:2.2})+ah(138,50,1,0)+ah(2,50,-1,0)+dot(40,50)+dot(100,50)+t(40,40,'A',{fs:14,b:true})+t(100,40,'B',{fs:14,b:true}));
+  cell(2,0,'line segment','segment AB',line(20,50,120,50,{w:2.2})+dot(20,50)+dot(120,50)+t(20,40,'A',{fs:14,b:true})+t(120,40,'B',{fs:14,b:true}));
+  cell(3,0,'ray','ray AB',line(20,50,130,50,{w:2.2})+ah(138,50,1,0)+dot(20,50)+dot(85,50)+t(20,40,'A',{fs:14,b:true})+t(85,40,'B',{fs:14,b:true}));
+  cell(0,1,'angle','angle ABC',line(30,80,130,80,{w:2.2})+line(30,80,100,14,{w:2.2})+ah(138,80,1,0)+ah(106,8,70,-66)+dot(30,80)+t(22,92,'B',{fs:14,b:true})+t(100,32,'A',{a:'start',fs:14,b:true})+t(116,72,'C',{fs:14,b:true}));
+  cell(1,1,'parallel lines','never meet',line(10,30,130,30,{w:2.2})+line(10,70,130,70,{w:2.2})+ah(138,30,1,0)+ah(2,30,-1,0)+ah(138,70,1,0)+ah(2,70,-1,0));
+  cell(2,1,'perpendicular lines','meet at a right angle',line(10,60,130,60,{w:2.2})+line(70,6,70,90,{w:2.2})+ah(138,60,1,0)+ah(2,60,-1,0)+ah(70,-2,0,-1)+`<path d="M${84} 60 L84 46 L70 46" fill="none" stroke="${TEAL}" stroke-width="1.8"/>`);
+  cell(3,1,'intersecting lines','cross at one point',line(14,14,126,86,{w:2.2})+line(14,86,126,14,{w:2.2}));
+  return svg(630,330,g); };
+Object.assign(CRA_VIS,{
+'4.2A':{rep:()=>DG.pv({places:[{name:'Hundreds',lab:'300'},{name:'Tens',lab:'30'},{name:'Ones',lab:'3'},{name:'Tenths',lab:'0.3'}],cw:120,bh:40,arrows:[0,1,2],arrowY:30}),
+  cap:'Each place is 10 times the place to its right and one-tenth of the place to its left.',les:'auto',
+  work:`<p class="weq">30 = 10 × 3</p><p class="weq">0.3 = ${sf(1,10)} of 3</p><p class="weq">300 = 10 × 30</p><p>Moving one place left multiplies the value by 10. Moving one place right divides it by 10.</p>`,
+  tpl:T('Place Value Patterns',['Write the value of the digit in each place.','Draw arrows labeled "× 10" going left and "÷ 10" going right.','Write an equation for each arrow.'],()=>B.pv(['Thousands','Hundreds','Tens','Ones','Tenths','Hundredths']),3)},
+'4.2B':{rep:()=>DG.table({head:['Place','Digit','Value'],rows:[['Millions','3','3,000,000'],['Hundred thousands','2','200,000'],['Ten thousands','0','0'],['Thousands','5','5,000'],['Hundreds','4','400'],['Tens','0','0'],['Ones','7','7'],['Tenths','6','0.6'],['Hundredths','8','0.08']],cw:[190,80,140],rh:30}),
+  cap:'3,205,407.68: the value of each digit depends on its place.',les:'auto',
+  work:`<p class="weq">3,000,000 + 200,000 + 5,000 + 400 + 7 + 0.6 + 0.08</p><p>Word form: three million, two hundred five thousand, four hundred seven and sixty-eight hundredths.</p>`,
+  tpl:T('Expanded Notation',['Write each digit in its place.','Write the value of each digit under the chart.','Write the number in expanded notation and word form.'],()=>B.pv(['Millions','Hundred thousands','Ten thousands','Thousands','Hundreds','Tens','Ones','Tenths','Hundredths']),4)},
+'4.2C':{rep:()=>DG.nl({min:300000000,max:400000000,ticks:rg(300000000,400000000,10000000).map(v=>({v,lab:v%50000000===0?v.toLocaleString('en-US'):null,major:v%50000000===0})),padL:64,padR:64,points:[{v:324510000,lab:'324,510,000'},{v:342105000,lab:'342,105,000',above:true,c:DG.GOLD}]}),
+  cap:'Two numbers placed between the benchmarks 300,000,000 and 400,000,000.',les:'auto',
+  work:`<p class="weq">342,105,000 &gt; 324,510,000</p><p>Both have 3 hundred millions. In the ten millions place, 4 &gt; 2, so 342,105,000 is greater.</p>`,
+  tpl:T('Compare and Order',['Label the benchmarks on the number line.','Place each number.','Line up the digits in a place value chart and circle the first place that differs.'],()=>B.lines(2)+B.pv(['Hundred millions','Ten millions','Millions','Hundred thousands','Ten thousands','Thousands','Hundreds','Tens','Ones']),2)},
+'4.2D':{rep:()=>DG.nl({min:340000,max:350000,ticks:rg(340000,350000,1000).map(v=>({v,lab:v===340000||v===350000?v.toLocaleString('en-US'):null,major:v===340000||v===350000})),mid:{v:345000,lab:'345,000'},points:[{v:346712,lab:'346,712'}]}),
+  cap:'346,712 is between 340,000 and 350,000 and past the halfway point.',les:'auto',
+  work:`<p>Round 346,712 to the nearest ten thousand.</p><p>346,712 is between 340,000 and 350,000 and is closer to 350,000.</p><p class="weq">346,712 ≈ 350,000</p>`,
+  tpl:T('Rounding',['Write the two benchmarks at the ends of the number line.','Mark the halfway point.','Place the number and circle the closer benchmark.'],()=>B.lines(4),2)},
+'4.2E':{rep:()=>two(DG.hundred({n:100,lab:'1 whole'}),DG.hundred({n:36,lab:'36 hundredths'}))+DG.money({items:['$1','q','d','p']}),
+  cap:'1.36 as one whole grid and 36 hundredths, and as $1.36 in money.',les:'auto',
+  work:`<p class="weq">1.36 = 1 + 0.3 + 0.06</p><p>1 one, 3 tenths and 6 hundredths. $1.36 is 1 dollar, 3 dimes and 6 pennies, or 1 dollar, 1 quarter, 1 dime and 1 penny.</p>`,
+  tpl:T('Model Decimals',['Shade the grids to show the decimal.','Draw coins for the same amount.','Write the decimal and the money amount.'],()=>B.hundreds(4),2)},
+'4.2F':{rep:()=>two(DG.hundred({n:40,lab:'0.40'}),DG.hundred({n:38,lab:'0.38'}))+DG.nl({min:.3,max:.5,ticks:rg(.3,.5,.01).map(v=>({v,lab:Math.abs(v*10-Math.round(v*10))<1e-6?v.toFixed(1):null,major:Math.abs(v*10-Math.round(v*10))<1e-6})),points:[{v:.38,lab:'0.38',above:true},{v:.4}]}),
+  cap:'0.4 and 0.38 on hundred grids and on a number line marked in hundredths.',les:'auto',
+  work:`<p class="weq">0.4 &gt; 0.38</p><p>0.4 is 4 tenths, or 40 hundredths. 40 hundredths &gt; 38 hundredths.</p>`,
+  tpl:T('Compare Decimals',['Shade a grid for each decimal.','Place both decimals on a number line.','Write the comparison with &gt;, &lt; or =.'],()=>B.hundreds(2)+B.lines(1),2)},
+'4.2G':{rep:()=>two(DG.tape([{parts:rg(1,10).map(i=>({w:1,lab:'',f:i<=6?'s':''})),total:[6,10]}],{width:360,x0:14}),DG.hundred({n:60,lab:'60 hundredths'})),
+  cap:'6 tenths and 60 hundredths cover the same amount.',les:'auto',
+  work:`<p class="weq">0.6 = ${sf(6,10)} = ${sf(60,100)}</p><p class="weq">0.25 = ${sf(25,100)}</p><p>Read 0.6 as "six tenths."</p>`,
+  tpl:T('Fractions and Decimals',['Shade the tenths strip and the hundred grid.','Label each with a fraction and a decimal.','Write an equation that connects them.'],()=>B.tapes(1)+B.hundreds(2),2)},
+'4.2H':{rep:()=>DG.nl({min:2.3,max:2.4,ticks:rg(2.3,2.4,.01).map(v=>({v,lab:Math.abs(v-2.3)<1e-6||Math.abs(v-2.4)<1e-6?v.toFixed(1):null,major:Math.abs(v-2.3)<1e-6||Math.abs(v-2.4)<1e-6})),arcs:true,points:[{v:2.37,lab:'?',above:true,c:DG.GOLD}]}),
+  cap:'The space from 2.3 to 2.4 is split into 10 equal parts.',les:'auto',
+  work:`<p>Each part is one hundredth, 0.01.</p><p>The point is 7 hundredths past 2.3.</p><p class="weq">2.3 + 0.07 = 2.37</p>`,
+  tpl:T('Decimals on a Number Line',['Label the benchmarks.','Count the equal parts between them to find the size of each part.','Label the point.'],()=>B.lines(4),2)},
+'4.3A':{rep:()=>DG.tape([{parts:rg(1,5).map(()=>({w:1,lab:[1,4],f:'s'})),total:[5,4]}],{width:420,x0:20})+DG.nl({min:0,max:2,ticks:rg(0,8).map(k=>({v:k/4,lab:[k,4],major:k%4===0})),jumps:rg(0,4).map(k=>({from:k/4,to:(k+1)/4})),points:[{v:1.25}]}),
+  cap:'Five jumps of one-fourth from 0.',les:'auto',
+  work:`<p class="weq">${sf(5,4)} = ${sf(1,4)} + ${sf(1,4)} + ${sf(1,4)} + ${sf(1,4)} + ${sf(1,4)}</p><p>Five-fourths is five copies of one-fourth.</p>`,
+  tpl:T('Unit Fractions',['Partition the strip into unit fractions.','Show each unit jump on the number line.','Write the fraction as a sum of unit fractions.'],()=>B.tapes(1)+B.lines(2),2)},
+'4.3B':{rep:()=>DG.tape([0,1].map(()=>({parts:rg(1,10).map(i=>({w:1,lab:[1,10],f:i<=7?'s':''}))})),{x0:20,brackets:[{bar:0,from:0,to:3,lab:[3,10],below:true},{bar:0,from:3,to:7,lab:[4,10],below:true},{bar:1,from:0,to:5,lab:[5,10],below:true},{bar:1,from:5,to:6,lab:[1,10],below:true},{bar:1,from:6,to:7,lab:[1,10],below:true}]}),
+  cap:'The same seven-tenths split two different ways.',les:'auto',
+  work:`<p class="weq">${sf(7,10)} = ${sf(3,10)} + ${sf(4,10)}</p><p class="weq">${sf(7,10)} = ${sf(5,10)} + ${sf(1,10)} + ${sf(1,10)}</p>`,
+  tpl:T('Decompose Fractions',['Shade the fraction on each strip.','Bracket the parts a different way on each strip.','Write an equation for each strip.'],()=>B.tapes(3),2)},
+'4.3C':{rep:()=>DG.stack([{min:0,max:1,ticks:fr(4),points:[{v:.75}]},{min:0,max:1,ticks:fr(8),points:[{v:.75}]}],{align:.75,gap:80}),
+  cap:'Three-fourths and six-eighths land on the same point.',les:'auto',
+  work:`<p class="weq">${sf(3,4)} = ${sf('3 × 2','4 × 2')} = ${sf(6,8)}</p><p>Multiplying by ${sf(2,2)}, a fraction equal to 1, does not change the value.</p>`,
+  tpl:T('Equivalent Fractions',['Partition both number lines.','Mark each fraction.','Write an equation and explain with a fraction equal to 1.'],()=>B.lines(3),2)},
+'4.3D':{rep:()=>DG.stack([{min:0,max:1,top:66,ticks:fr(3),mid:{v:.5,lab:[1,2]},points:[{v:2/3}]},{min:0,max:1,ticks:fr(5),points:[{v:.6,c:DG.GOLD}]}],{gap:96}),
+  cap:'Two-thirds and three-fifths on number lines of the same length.',les:'auto',
+  work:`<p>Common denominator: ${sf(2,3)} = ${sf(10,15)} and ${sf(3,5)} = ${sf(9,15)}.</p><p class="weq">${sf(2,3)} &gt; ${sf(3,5)}</p>`,
+  tpl:T('Compare Fractions',['Draw two number lines of the same length.','Partition each and mark the fractions.','Write the comparison and the reason.'],()=>B.lines(2)+B.tapes(1),2)},
+'4.3E':{rep:()=>DG.nl({min:0,max:2,ticks:rg(0,12).map(k=>({v:k/6,lab:[k,6],major:k%6===0})),jumps:[{from:.5,to:7/6,lab:[4,6]}],points:[{v:.5},{v:7/6}]}),
+  cap:'Start at three-sixths and jump four-sixths.',les:'auto',
+  work:`<p class="weq">${sf(3,6)} + ${sf(4,6)} = ${sf(7,6)} = 1 ${sf(1,6)}</p><p>Regroup: ${sf(3,6)} + ${sf(3,6)} makes 1, and ${sf(1,6)} more is 1 ${sf(1,6)}.</p>`,
+  tpl:T('Add and Subtract Fractions',['Partition the number line into the unit fraction.','Show each jump.','Write the equation.'],()=>B.lines(3),2)},
+'4.3F':{rep:()=>DG.nl({min:0,max:1.5,ticks:rg(0,12).map(k=>({v:k/8,lab:k%2===0?[k/2,4]:null,major:k%4===0})),points:[{v:5/8,lab:[5,8],above:true},{v:1.125,lab:[9,8],above:true,c:DG.GOLD}]}),
+  cap:'Benchmarks on a number line: five-eighths is close to one-half.',les:'auto',
+  work:`<p>Estimate ${sf(5,8)} + ${sf(4,8)}: about ${sf(1,2)} + ${sf(1,2)} = 1.</p><p class="weq">${sf(5,8)} + ${sf(4,8)} = ${sf(9,8)}</p><p>${sf(9,8)} is a little more than 1, so the answer is reasonable.</p>`,
+  tpl:T('Benchmark Fractions',['Label 0, one-fourth, one-half, three-fourths and 1.','Mark each fraction and its closest benchmark.','Estimate, compute and compare.'],()=>B.lines(3),2)},
+'4.3G':{rep:()=>DG.nl({min:0,max:1,ticks:rg(0,1,.1).map(v=>({v,lab:v===0||v===1?String(v):v.toFixed(1),major:v===0||v===1})),jumps:[{from:0,to:.7,lab:[7,10]}],points:[{v:.7}]}),
+  cap:'0.7 is seven-tenths of the distance from 0 to 1.',les:'auto',
+  work:`<p class="weq">0.7 = ${sf(7,10)}</p><p>The point is a distance of 7 tenths from 0.</p>`,
+  tpl:T('Distance From Zero',['Partition the number line into tenths or hundredths.','Draw a jump from 0.','Label the point as a fraction and a decimal.'],()=>B.lines(4),2)},
+'4.4A':{rep:()=>two(DG.tape([{parts:[{w:24.65,lab:'24.65'},{w:13.8,lab:'13.80',f:'s'}],total:'?'}],{width:330,x0:14}),DG.table({head:['Tens','Ones','Tenths','Hundredths'],rows:[['2','4','6','5'],['1','3','8','0'],['3','8','4','5']],cw:[70,70,80,100],hi:[2]})),
+  cap:'Line up the places, including tenths and hundredths, before adding.',les:'auto',
+  work:`<p class="weq">24.65 + 13.80 = 38.45</p><p>6 tenths + 8 tenths = 14 tenths: write 4 tenths and regroup 1 one.</p>`,
+  tpl:T('Standard Algorithm',['Draw a strip diagram for the problem.','Write the numbers in the place value chart.','Add or subtract, recording each regrouping.'],()=>B.tapes(1)+B.table(['Thousands','Hundreds','Tens','Ones','Tenths','Hundredths'],4),1)},
+'4.4B':{rep:()=>DG.table({head:['','Thousands','Hundreds','Tens','Ones'],rows:[['46','','','4','6'],['46 × 10','','4','6','0'],['46 × 100','4','6','0','0']],cw:[110,100,100,80,80]}),
+  cap:'Multiplying by 10 shifts each digit one place left. Multiplying by 100 shifts it two places.',les:'auto',
+  work:`<p class="weq">46 × 100 = 46 × 10 × 10 = 4,600</p><p>46 ones × 100 = 46 hundreds.</p>`,
+  tpl:T('Multiply by 10 and 100',['Write the number in the chart.','Show the shift for × 10 and × 100.','Write the equations.'],()=>B.table(['','Thousands','Hundreds','Tens','Ones'],4),3)},
+'4.4C':{rep:()=>DG.area({cols:[{v:20,lab:'20'},{v:7,lab:'4'}],rows:[{lab:'10',h:96},{lab:'3',h:50}],cells:['200','40','60','12'],wd:420}),
+  cap:'24 × 13 split by place value into four parts.',les:'auto',
+  work:`<p class="weq">24 × 13 = (20 × 10) + (4 × 10) + (20 × 3) + (4 × 3)</p><p class="weq">200 + 40 + 60 + 12 = 312</p><p>A perfect square: 15 × 15 = 225.</p>`,
+  tpl:T('Area Models',['Split each factor by place value.','Label the sides and find each part.','Add the partial products.'],()=>B.tapes(2,{h:110,gap:160}),3)},
+'4.4D':{rep:()=>DG.area({cols:[{v:10,lab:'1,000'},{v:5,lab:'200'},{v:4,lab:'30'},{v:3,lab:'4'}],rows:[{lab:'3',h:80}],cells:['3,000','600','90','12'],wd:460}),
+  cap:'1,234 × 3 with an area model.',les:'auto',
+  work:`<p>Partial products: 3,000 + 600 + 90 + 12 = 3,702.</p><p class="weq">1,234 × 3 = 3,702</p><p>The standard algorithm records the same partial products, starting with the ones.</p>`,
+  tpl:T('Multiply',['Draw an area model.','Record the partial products.','Solve with the standard algorithm and compare.'],()=>B.tapes(1,{h:100})+B.openLines(1),4)},
+'4.4E':{rep:()=>DG.area({cols:[{v:8,lab:'200'},{v:3,lab:'10'},{v:2,lab:'3'}],rows:[{lab:'4',h:80}],cells:['800','40','12'],wd:420}),
+  cap:'852 ÷ 4: the area is split into parts that are easy to divide by 4.',les:'auto',
+  work:`<p class="weq">852 ÷ 4 = (800 ÷ 4) + (40 ÷ 4) + (12 ÷ 4)</p><p class="weq">200 + 10 + 3 = 213</p><p>Check: 4 × 213 = 852.</p>`,
+  tpl:T('Division Area Models',['Write the divisor on the side and the dividend as the area.','Split the area into parts.','Add the parts of the quotient and check.'],()=>B.tapes(2,{h:100,gap:150}),3)},
+'4.4F':{rep:()=>DG.table({head:['Step','Subtract','Left to share'],rows:[['start','','1,456'],['4 × 300','1,200','256'],['4 × 60','240','16'],['4 × 4','16','0']],cw:[130,120,150]}),
+  cap:'1,456 ÷ 4 with partial quotients.',les:'auto',
+  work:`<p class="weq">300 + 60 + 4 = 364</p><p class="weq">1,456 ÷ 4 = 364</p><p>Check: 364 × 4 = 1,456.</p>`,
+  tpl:T('Divide',['Record each partial quotient.','Subtract until nothing is left to share.','Add the partial quotients and check.'],()=>B.table(['Step','Subtract','Left to share'],6),3)},
+'4.4G':{rep:()=>DG.stack([{min:4200,max:4300,ticks:rg(4200,4300,10).map(v=>({v,lab:v%100===0?v.toLocaleString('en-US'):null,major:v%100===0})),top:48,mid:{v:4250,lab:'4,250'},points:[{v:4286,lab:'4,286'}]},{min:1500,max:1600,ticks:rg(1500,1600,10).map(v=>({v,lab:v%100===0?v.toLocaleString('en-US'):null,major:v%100===0})),top:48,mid:{v:1550,lab:'1,550'},points:[{v:1512,lab:'1,512'}]}],{gap:96}),
+  cap:'Round each addend to the nearest hundred.',les:'auto',
+  work:`<p class="weq">4,286 + 1,512 ≈ 4,300 + 1,500 = 5,800</p><p>Exact: 5,798, so the answer is reasonable.</p><p>Compatible numbers: 248 ÷ 5 ≈ 250 ÷ 5 = 50.</p>`,
+  tpl:T('Estimate',['Round each number on a number line.','Write the estimate.','Compare it to the exact answer.'],()=>B.lines(3),2)},
+'4.4H':{rep:()=>DG.tape([{parts:[...rg(1,9).map(()=>({w:8,lab:'8',f:'s'})),{w:3,lab:'3',f:'g'}],total:'75 students'}],{x0:20}),
+  cap:'75 students in vans that hold 8: 9 full vans and 3 students left over.',les:'auto',
+  work:`<p class="weq">75 ÷ 8 = 9 R 3</p><p>The 3 extra students still need a ride, so 10 vans are needed.</p>`,
+  tpl:T('Interpret Remainders',['Draw a strip diagram with equal groups.','Show the remainder.','Write the equation and a sentence about the remainder.'],()=>B.tapes(2),3)},
+'4.5A':{rep:()=>DG.tape([{parts:[...rg(1,4).map(()=>({w:125,lab:'125',f:'s'})),{w:60,lab:'60',f:'g'}],total:'c'}],{x0:20}),
+  cap:'4 boxes of 125 crayons and 60 loose crayons: c is the total.',les:'auto',
+  work:`<p class="weq">4 × 125 + 60 = c</p><p class="weq">500 + 60 = 560</p><p>There are 560 crayons in all.</p>`,
+  tpl:T('Multi-Step Problems',['Draw a strip diagram and label each part.','Mark the unknown with a letter.','Write an equation and solve.'],()=>B.tapes(2),3)},
+'4.5B':{rep:()=>DG.table({head:['Position','Expression','Value'],rows:[['1','3 × 1','3'],['2','3 × 2','6'],['3','3 × 3','9'],['4','3 × 4','12'],['10','3 × 10','30']],cw:[110,140,100]}),
+  cap:'Rule: multiply the position by 3.',les:'auto',
+  work:`<p>Each value is 3 times its position.</p><p class="weq">Position 25: 3 × 25 = 75</p>`,
+  tpl:T('Input-Output Tables',['Fill in the table.','Write the expression for each row.','Use the rule to find a far-off value.'],()=>B.table(['Position','Expression','Value'],7),3)},
+'4.5C':{rep:()=>DG.grid({rows:4,cols:6,cell:34,rects:[{r:0,c:0,h:1,w:6,f:'g'}],topLabs:[{at:3,lab:'l = 6'}],leftLabs:[{at:2,lab:'w = 4'}],x0:80,under:'4 rows of 6 squares'}),
+  cap:'A 6 by 4 rectangle: walk around it for perimeter, count rows of squares for area.',les:'auto',
+  work:`<p class="weq">P = l + w + l + w = 6 + 4 + 6 + 4 = 20</p><p class="weq">P = 2l + 2w = 12 + 8 = 20</p><p class="weq">A = l × w = 6 × 4 = 24</p><p>For a square, P = 4s.</p>`,
+  tpl:T('Perimeter and Area Formulas',['Draw a rectangle on the grid and label all four sides.','Write the perimeter as repeated addition, then as 2l + 2w.','Write the area as l × w.'],()=>B.grid(10,22),3)},
+'4.5D':{rep:()=>DG.area({cols:[{v:1,lab:'9 ft'}],rows:[{lab:'w',h:90}],cells:['perimeter = 30 ft'],wd:300}),
+  cap:'A rectangle with a known length and an unknown width.',les:'auto',
+  work:`<p class="weq">2 × 9 + 2 × w = 30</p><p>18 + 2 × w = 30, so 2 × w = 12 and w = 6 feet.</p><p>Check: 9 + 6 + 9 + 6 = 30.</p>`,
+  tpl:T('Perimeter and Area Problems',['Sketch and label the rectangle.','Use a letter for the unknown side.','Write and solve an equation, then check.'],()=>B.tapes(1,{h:120})+B.openLines(1),3)},
+'4.6A':{rep:()=>figs(),
+  cap:'Each figure with its name and notation.',les:'auto',
+  work:`<p>Line AB never ends. Segment AB has two endpoints. Ray AB starts at A and goes through B.</p><p>Angle ABC has vertex B.</p>`,
+  tpl:T('Geometry Vocabulary',['Draw each figure and label its points.','Write its name with notation.','Sort pairs of lines as parallel, perpendicular or intersecting.'],()=>B.dots(8,20),3)},
+'4.6B':{rep:()=>DG.dotPaper({cols:20,rows:5,s:30,shapes:[{pts:[[1,1],[6,1],[6,4],[1,4]]},{pts:[[8,4],[10.5,1],[13,4]]},{pts:[[15,1],[18,1],[18,4],[15,4]],f:'#fde9b0'}],segs:[[3.5,0.4,3.5,4.6],[0.4,2.5,6.6,2.5],[10.5,0.4,10.5,4.6],[16.5,0.4,16.5,4.6],[14.4,2.5,18.6,2.5],[14.6,0.6,18.4,4.4],[18.4,0.6,14.6,4.4]],texts:[[3.5,5.6,'2 lines'],[10.5,5.6,'1 line'],[16.5,5.6,'4 lines']],extra:20}),
+  cap:'Lines of symmetry drawn as dashed lines.',les:'auto',
+  work:`<p>A rectangle has 2 lines of symmetry. An isosceles triangle has 1. A square has 4.</p><p>A regular polygon has as many lines of symmetry as sides.</p>`,
+  tpl:T('Lines of Symmetry',['Draw the figure on dot paper.','Draw each line of symmetry dashed.','Record the number of lines in a table.'],()=>B.dots(8,20),2)},
+'4.6C':{rep:()=>DG.dotPaper({cols:20,rows:5,s:30,shapes:[{pts:[[1,4],[6,4],[3,1]]},{pts:[[8,4],[12,4],[8,1]],f:'#fde9b0'},{pts:[[14,4],[17,4],[19.5,1.5]]},{pts:[[8,4],[8.4,4],[8.4,3.6],[8,3.6]],f:'none',s:DG.TEAL}],texts:[[3.5,5.6,'acute'],[10,5.6,'right'],[16.5,5.6,'obtuse']],extra:20}),
+  cap:'Triangles sorted by their largest angle.',les:'auto',
+  work:`<p>Acute: all three angles are less than a right angle.</p><p>Right: one angle is a right angle.</p><p>Obtuse: one angle is greater than a right angle.</p>`,
+  tpl:T('Classify Triangles',['Draw triangles on dot paper.','Mark any right angle with a small box.','Label each as acute, right or obtuse and give a reason.'],()=>B.dots(8,20),3)},
+'4.6D':{rep:()=>DG.table({head:['Figure','Parallel sides','Perpendicular sides','Right angles'],rows:[['square','2 pairs','yes','4'],['rectangle','2 pairs','yes','4'],['rhombus','2 pairs','no','0'],['trapezoid','1 pair','sometimes','0 or 2'],['kite','0','sometimes','0 or 1']],cw:[120,130,170,120]}),
+  cap:'Figures sorted by parallel sides, perpendicular sides and right angles.',les:'auto',
+  work:`<p>All squares are rectangles because they have 4 right angles.</p><p>All rectangles and rhombuses are parallelograms because they have 2 pairs of parallel sides.</p>`,
+  tpl:T('Classify Figures',['Mark parallel sides with arrows and right angles with boxes.','Fill in the table.','Write a classification statement.'],()=>B.table(['Figure','Parallel sides','Perpendicular sides','Right angles'],6),2)},
+'4.7A':{rep:()=>two(turn(90,'90°','a quarter turn'),turn(180,'180°','a half turn')),
+  cap:'An angle measures the part of a circle its rays cut out.',les:'auto',
+  work:`<p>A quarter turn is ${sf(1,4)} of the circle: ${sf(1,4)} of 360° = 90°.</p><p>A half turn is ${sf(1,2)} of the circle: 180°.</p>`,
+  tpl:T('Angles as Turns',['Draw a circle with the vertex at the center.','Shade the part cut out by the rays.','Name it as a fraction of a full turn and in degrees.'],()=>B.tapes(2,{h:160,gap:200}),2)},
+'4.7B':{rep:()=>two(turn(40,'40°','40 of 360 parts'),turn(45,'45°','one-eighth turn')),
+  cap:'One degree is one of 360 equal parts of a circle.',les:'auto',
+  work:`<p>An angle that cuts out 40 of the 360 equal parts measures 40°.</p><p class="weq">${sf(1,8)} of 360° = 45°</p>`,
+  tpl:T('Degrees',['Divide the circle into fourths, eighths or twelfths.','Label each part with its degree measure.','Write how many of the 360 parts each angle cuts out.'],()=>B.tapes(2,{h:160,gap:200}),2)},
+'4.7C':{rep:()=>prot(125),
+  cap:'Line up the center and one ray at 0, then read where the other ray crosses.',les:'auto',
+  work:`<p>Estimate: more than 90° and less than 180°.</p><p class="weq">The angle measures 125°.</p>`,
+  tpl:T('Measure Angles',['Estimate using 45°, 90° and 180°.','Measure with a protractor.','Compare your measurement to your estimate.'],()=>B.table(['Angle','Estimate','Measure'],6),2)},
+'4.7D':{rep:()=>prot(70,{vertex:'vertex'}),
+  cap:'A 70° angle: draw a ray, line up the protractor, mark 70 and draw the second ray.',les:'auto',
+  work:`<p>1. Draw a ray from the vertex.</p><p>2. Place the center of the protractor on the vertex and 0 on the ray.</p><p>3. Mark 70° and draw the second ray.</p>`,
+  tpl:T('Draw Angles',['Draw a ray.','Use a protractor to mark the given measure.','Draw the second ray and label the measure.'],()=>B.tapes(2,{h:160,gap:200}),2)},
+'4.7E':{rep:()=>two(adj(35,90,['35°','a']),DG.tape([{parts:[{w:35,lab:'35°',f:'s'},{w:55,lab:'a',f:'g'}],total:'90°'}],{width:300,x0:14})),
+  cap:'A right angle split into two adjacent angles.',les:'auto',
+  work:`<p class="weq">35 + a = 90</p><p class="weq">a = 90 − 35 = 55</p><p>The unknown angle measures 55°.</p>`,
+  tpl:T('Unknown Angles',['Label the known angles and the unknown with a letter.','Draw a strip diagram for the whole angle.','Write and solve an equation.'],()=>B.tapes(2,{h:150,gap:190}),2)},
+'4.8A':{rep:()=>DG.table({head:['Customary length','Metric length'],rows:[['inch','millimeter'],['foot = 12 inches','centimeter = 10 millimeters'],['yard = 3 feet','meter = 100 centimeters'],['mile = 1,760 yards','kilometer = 1,000 meters']],cw:[220,260]}),
+  cap:'Units of length from smallest to largest.',les:'auto',
+  work:`<p>1 meter is 100 times as long as 1 centimeter.</p><p>1 foot is 12 times as long as 1 inch.</p>`,
+  tpl:T('Relative Sizes of Units',['List the units in each system from smallest to largest.','Write how many of each unit make the next one.','Write a "times as" statement.'],()=>B.table(['Customary','Metric'],6,[320,320]),2)},
+'4.8B':{rep:()=>DG.dnl({top:{lab:'Feet',vals:['0','1','2','3','4']},bot:{lab:'Inches',vals:['0','12','24','36','48']},pos:[0,1,2,3,4],hi:4}),
+  cap:'A double number line of feet and inches.',les:'auto',
+  work:`<p class="weq">4 × 12 = 48 inches</p><p>Feet are larger, so there are more inches than feet. Multiply to convert to the smaller unit.</p>`,
+  tpl:T('Convert Units',['Write the conversion in a table or on a double number line.','Find the missing measure.','Explain whether you multiplied or divided.'],()=>B.dnls(2)+B.table(['Larger unit','Smaller unit'],4,[320,320]),1)},
+'4.8C':{rep:()=>DG.nl({min:0,max:100,ticks:[{v:0,lab:'9:45',major:true},{v:15,lab:'10:00',major:true},{v:75,lab:'11:00',major:true},{v:95,lab:'11:20',major:true}],jumps:[{from:0,to:15,lab:'15 min'},{from:15,to:75,lab:'1 hour'},{from:75,to:95,lab:'20 min'}]}),
+  cap:'Elapsed time from 9:45 to 11:20 on an open number line.',les:'auto',
+  work:`<p class="weq">15 min + 1 hour + 20 min = 1 hour 35 minutes</p>`,
+  tpl:T('Measurement Problems',['Draw a strip diagram or number line.','Label the units.','Write an equation and solve.'],()=>B.openLines(2)+B.tapes(1),2)},
+'4.9A':{rep:()=>DG.dotplot({min:0,max:1.5,ticks:rg(0,6).map(k=>({v:k/4,lab:[k,4]})),vals:[.25,.5,.75,1,1.25],counts:[1,3,4,2,1],xlab:'Plant growth (inches)'})+DG.table({title:'Spelling scores',head:['Stem','Leaf'],rows:[['7','5 8'],['8','0 4 4 9'],['9','2 6']],cw:[80,180]}),
+  cap:'A dot plot with a fraction scale and a stem-and-leaf plot. Key: 8 | 4 means 84.',les:'auto',
+  work:`<p>Dot plot: 7 plants grew more than ${sf(1,2)} inch.</p><p>Stem-and-leaf: 8 scores; 3 scores are greater than 85.</p>`,
+  tpl:T('Represent Data',['Make a frequency table.','Draw a dot plot with a fraction scale or a stem-and-leaf plot with a key.','Check that the total matches the data.'],()=>B.table(['Value','Tally','Frequency'],5)+B.lines(1),1)},
+'4.9B':{rep:()=>DG.table({head:['Jump distance (m)','Frequency'],rows:[['1.2','2'],['1.5','4'],['1.8','3']],cw:[180,130]}),
+  cap:'Long-jump distances for 9 students.',les:'auto',
+  work:`<p>How many more students jumped 1.5 m than 1.2 m? 4 − 2 = 2.</p><p>Total distance of the 1.5 m jumps: 4 × 1.5 = 6.0 m.</p>`,
+  tpl:T('Solve Problems With Data',['Read the values you need from the table or plot.','Write an equation for each step.','Answer with units.'],()=>B.tapes(2),3)},
+'4.10A':{rep:()=>DG.table({head:['Expense','Month 1','Month 2','Month 3','Type'],rows:[['rent','$500','$500','$500','fixed'],['phone','$40','$40','$40','fixed'],['electricity','$90','$120','$75','variable'],['groceries','$210','$185','$240','variable']],cw:[120,90,90,90,100]}),
+  cap:'Fixed expenses stay the same each month. Variable expenses change.',les:'auto',
+  work:`<p>Rent and phone are fixed: $540 every month.</p><p>Electricity and groceries vary, so the monthly total changes.</p>`,
+  tpl:T('Fixed and Variable Expenses',['List expenses for three months.','Label each fixed or variable.','Explain how each kind affects a budget.'],()=>B.table(['Expense','Month 1','Month 2','Month 3','Type'],6),2)},
+'4.10B':{rep:()=>DG.tape([{parts:[{w:32,lab:'expenses $32'},{w:53,lab:'profit p',f:'g'}],total:'income $85'}],{x0:30}),
+  cap:'A lemonade stand: profit is what is left of income after expenses.',les:'auto',
+  work:`<p class="weq">85 − 32 = p</p><p>p = 53. The profit is $53.</p>`,
+  tpl:T('Profit',['Draw a strip diagram with income as the whole.','Label expenses and profit.','Write and solve the equation.'],()=>B.tapes(2),3)},
+'4.10C':{rep:()=>DG.table({head:['Savings option','Advantage','Disadvantage'],rows:[['piggy bank','easy to reach','no interest; can be lost'],['savings account','safe; earns interest','may take time to get money'],['certificate of deposit','earns more interest','money stays in until it ends']],cw:[180,190,240]}),
+  cap:'Three ways to save, compared.',les:'auto',
+  work:`<p>For a goal 2 years away, a savings account or certificate of deposit keeps money safe and earns interest.</p>`,
+  tpl:T('Savings Options',['List each savings option.','Write an advantage and a disadvantage.','Recommend an option for a goal and explain.'],()=>B.table(['Option','Advantage','Disadvantage'],4),3)},
+'4.10D':{rep:()=>DG.tape([{parts:[{w:5,lab:'spend $5'},{w:2,lab:'save $2',f:'s'},{w:1,lab:'$1',f:'s'},{w:2,lab:'share $2',f:'g'}],total:'weekly allowance $10'}],{x0:30,brackets:[{bar:0,from:7,to:8,lab:'college',below:true}]}),
+  cap:'A $10 weekly allowance divided among spending, saving and sharing.',les:'auto',
+  work:`<p>Spend $5, save $3 ($1 for college) and share $2.</p><p class="weq">5 + 3 + 2 = 10</p>`,
+  tpl:T('Allowance Plan',['Draw a strip for the weekly allowance.','Split it into spending, saving and sharing.','Explain your choices.'],()=>B.tapes(2),3)},
+'4.10E':{rep:()=>DG.flow({W:640,H:200,nodes:[{id:'s',x:90,y:40,lab:'savers',w:130},{id:'b',x:320,y:40,lab:'bank',w:130,f:'#cfe9e7'},{id:'r',x:550,y:40,lab:'borrowers',w:130},{id:'i',x:320,y:160,lab:'interest',w:130,f:'#fde9b0'}],edges:[['s','b','deposit'],['b','r','lend'],['r','i','repay'],['i','s','pays savers']]}),
+  cap:'A bank keeps savers’ money safe and lends it to borrowers, who pay it back with interest.',les:'auto',
+  work:`<p>Financial institutions keep money safe, lend money to borrowers and pay interest to savers.</p>`,
+  tpl:T('Financial Institutions',['Draw how money moves between savers, the bank and borrowers.','Label each arrow.','Write the purpose of a bank with an example.'],()=>B.tapes(2,{h:80,gap:120}),3)}
+});
+})();
