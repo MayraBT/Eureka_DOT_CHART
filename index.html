@@ -884,6 +884,9 @@ const DG=(()=>{
   const rect=(x,y,w,h,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${o.f||'#fff'}" stroke="${o.s||INK}" stroke-width="${o.w||1.8}"${o.r?` rx="${o.r}"`:''}/>`;
   const circ=(x,y,r,o={})=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${o.f||'#fff'}" stroke="${o.s||INK}" stroke-width="${o.w||1.6}"/>`;
   const arrowHead=(x,y,dir,c=INK)=>{ const s=7; const p=dir==='r'?`${x},${y} ${x-s},${y-s/1.6} ${x-s},${y+s/1.6}`:dir==='l'?`${x},${y} ${x+s},${y-s/1.6} ${x+s},${y+s/1.6}`:dir==='u'?`${x},${y} ${x-s/1.6},${y+s} ${x+s/1.6},${y+s}`:`${x},${y} ${x-s/1.6},${y-s} ${x+s/1.6},${y-s}`; return `<polygon points="${p}" fill="${c}"/>`; };
+  /* arrowhead with its tip at (x,y), pointing along the direction (dx,dy) */
+  const arrowVec=(x,y,dx,dy,c=INK,s=9)=>{ const L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L, px=-uy, py=ux, bx=x-ux*s, by=y-uy*s, w=s*0.55;
+    return `<polygon points="${x},${y} ${bx+px*w},${by+py*w} ${bx-px*w},${by-py*w}" fill="${c}"/>`; };
   /* curly brace over (or under) a span */
   const brace=(x1,x2,y,up=true,c=INK)=>{ const h=up?-10:10, m=(x1+x2)/2; return `<path d="M${x1} ${y} q0 ${h} 10 ${h} L${m-8} ${y+h} q8 0 8 ${h} q0 ${-h} 8 ${-h} L${x2-10} ${y+h} q10 0 10 ${-h}" fill="none" stroke="${c}" stroke-width="1.6"/>`; };
 
@@ -901,7 +904,7 @@ const DG=(()=>{
     if(o.arcs){ for(let i=0;i<ticks.length-1;i++){ const a=X(ticks[i].v),b=X(ticks[i+1].v); g+=`<path d="M${a} ${y-4} Q${(a+b)/2} ${y-30} ${b} ${y-4}" fill="none" stroke="${TEAL}" stroke-width="1.5"/>`; } }
     if(o.mid){ const m=X(o.mid.v); g+=line(m,y-22,m,y+22,{c:GOLD,w:2,dash:'5 4'})+t(m,y-28,o.mid.lab||'halfway',{fs:13,c:GOLD,b:true}); }
     (o.jumps||[]).forEach(j=>{ const a=X(j.from),b=X(j.to),dy=j.below?1:-1,h=Math.min(44,Math.abs(b-a)*0.45+16);
-      g+=`<path d="M${a} ${y+dy*4} Q${(a+b)/2} ${y+dy*h*1.5} ${b} ${y+dy*4}" fill="none" stroke="${TEAL}" stroke-width="2"/>`+arrowHead(b,y+dy*4,j.below?'u':'d',TEAL);
+      g+=`<path d="M${a} ${y+dy*4} Q${(a+b)/2} ${y+dy*h*1.5} ${b} ${y+dy*4}" fill="none" stroke="${TEAL}" stroke-width="2"/>`+arrowVec(b,y+dy*4,b-(a+b)/2,dy*4-dy*h*1.5,TEAL);
       if(j.lab!==undefined) g+=lab((a+b)/2,y+dy*(h*0.78+(Array.isArray(j.lab)?26:12)),j.lab,{fs:13,c:TEAL,b:true}); });
     (o.points||[]).forEach(p=>{ const x=X(p.v); g+=circ(x,y,6.5,{f:p.c||TEAL,s:p.c||TEAL});
       if(p.lab!==undefined) g+=lab(x,p.above?y-22:y+(Array.isArray(p.lab)?30:28),p.lab,{fs:14,b:true,c:p.c||TEAL}); });
@@ -986,7 +989,7 @@ const DG=(()=>{
     places.forEach((p,i)=>{ const x=x0+i*cw, w2=p.name.split(' '); g+=rect(x,0,cw,hh,{f:'#e6f4f3',w:1.4})+(p.name.length>12&&w2.length>1?t(x+cw/2,14,w2[0],{fs:12,b:true})+t(x+cw/2,27,w2.slice(1).join(' '),{fs:12,b:true}):t(x+cw/2,21,p.name,{fs:12.5,b:true}))+rect(x,hh,cw,bh,{w:1.4});
       const n=p.n||0; for(let k=0;k<n;k++){ const col=k%3,row=Math.floor(k/3); const cx=x+cw/2+(col-1)*34, cy=hh+21+row*34; g+=circ(cx,cy,16,{f:SH,s:TEAL,w:1.4})+t(cx,cy+4,p.val,{fs:p.val.length>4?8.5:p.val.length>3?9.5:11,b:true}); }
       if(p.lab!==undefined) g+=t(x+cw/2,hh+bh+22,p.lab,{fs:14,b:true,c:TEAL}); });
-    (o.arrows||[]).forEach(a=>{ const xa=x0+(a+1)*cw-cw*0.35, xb=x0+a*cw+cw*0.35, y=hh+bh+(o.arrowY||44); g+=`<path d="M${xa} ${y} Q${(xa+xb)/2} ${y+26} ${xb} ${y}" fill="none" stroke="${GOLD}" stroke-width="2"/>`+arrowHead(xb,y,'u',GOLD)+t((xa+xb)/2,y+38,'× 10',{fs:13,b:true,c:GOLD}); });
+    (o.arrows||[]).forEach(a=>{ const xa=x0+(a+1)*cw+cw/2-12, xb=x0+a*cw+cw/2+12, y=hh+bh+(o.arrowY||44)-4, k=34; g+=`<path d="M${xa} ${y} Q${(xa+xb)/2} ${y+k} ${xb} ${y}" fill="none" stroke="${GOLD}" stroke-width="2"/>`+arrowVec(xb,y,xb-(xa+xb)/2,-k,GOLD)+t((xa+xb)/2,y+k/2+18,'× 10',{fs:13,b:true,c:GOLD}); });
     return svg(W,hh+bh+(o.arrows?92:(places.some(p=>p.lab!==undefined)?34:8)),g);
   }
   /* ---- bar graph ---- */
@@ -1109,7 +1112,7 @@ const DG=(()=>{
   function ratioTable(o){
     const cw=o.cw||[140,140], rh=34, lm=(o.arrows||[]).some(a=>a.side==='l')?90:0, W=lm+cw[0]+cw[1]+110, H=(o.rows.length+1)*rh+4; let g=`<g transform="translate(${lm} 0)">`+table({head:o.head,rows:o.rows,cw,rh,hi:o.hi}).replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g>';
     (o.arrows||[]).forEach((a,i)=>{ const y1=rh*(a.from+1)+rh/2+1, y2=rh*(a.to+1)+rh/2+1, L=a.side==='l', x=L?lm-6:lm+cw[0]+cw[1]+6, d=L?-1:1;
-      g+=`<path d="M${x} ${y1} Q${x+d*34} ${(y1+y2)/2} ${x} ${y2}" fill="none" stroke="${GOLD}" stroke-width="2"/>`+arrowHead(x+(L?-1:1),y2,L?'r':'l',GOLD)+t(x+d*40,(y1+y2)/2+5,a.lab,{a:L?'end':'start',fs:14,b:true,c:GOLD});
+      g+=`<path d="M${x} ${y1} Q${x+d*34} ${(y1+y2)/2} ${x} ${y2}" fill="none" stroke="${GOLD}" stroke-width="2"/>`+arrowVec(x,y2,-d*34,(y2-y1)/2,GOLD)+t(x+d*40,(y1+y2)/2+5,a.lab,{a:L?'end':'start',fs:14,b:true,c:GOLD});
     });
     return svg(W,H,g);
   }
@@ -1168,7 +1171,7 @@ const DG=(()=>{
   /* ---- simple boxes-and-arrows flow ---- o:{nodes:[{id,x,y,lab,w}],edges:[[a,b,lab]],W,H} */
   function flow(o){ let g=''; const N={}; o.nodes.forEach(n=>{ N[n.id]=n; });
     o.edges.forEach(([a,b,L])=>{ const A=N[a],B=N[b]; const ax=A.x+(B.x>A.x?(A.w||120)/2:B.x<A.x?-(A.w||120)/2:0), bx=B.x+(B.x>A.x?-(B.w||120)/2:B.x<A.x?(B.w||120)/2:0);
-      const ay=A.y+(B.y>A.y?20:B.y<A.y?-20:0), byy=B.y+(B.y>A.y?-20:B.y<A.y?20:0); g+=line(ax,ay,bx,byy,{c:TEAL,w:2.2})+arrowHead(bx,byy,Math.abs(bx-ax)>Math.abs(byy-ay)?(bx>ax?'r':'l'):(byy>ay?'d':'u'),TEAL);
+      const ay=A.y+(B.y>A.y?20:B.y<A.y?-20:0), byy=B.y+(B.y>A.y?-20:B.y<A.y?20:0); g+=line(ax,ay,bx,byy,{c:TEAL,w:2.2})+arrowVec(bx,byy,bx-ax,byy-ay,TEAL);
       if(L){ const vert=Math.abs(bx-ax)<Math.abs(byy-ay); g+=vert?t((ax+bx)/2+10,(ay+byy)/2+4,L,{a:'start',fs:12.5,b:true,c:TEAL}):t((ax+bx)/2,(ay+byy)/2-8,L,{fs:12.5,b:true,c:TEAL}); } });
     o.nodes.forEach(n=>{ const w=n.w||120; g+=rect(n.x-w/2,n.y-20,w,40,{f:n.f||'#fff',r:8})+t(n.x,n.y+5,n.lab,{fs:13.5,b:true}); });
     return svg(o.W,o.H,g); }
