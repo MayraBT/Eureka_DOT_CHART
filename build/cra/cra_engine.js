@@ -2,7 +2,8 @@
 function craVis(code){
   const v=CRA_VIS[code]; if(!v) return '';
   let rep=''; try{ rep=v.rep(); }catch(e){ console.warn('cra',code,e); return ''; }
-  const les=v.les?` <span class="crles">${v.les.same?'Same model as':'Taught in'} <button class="lk" data-id="${v.les.id}">${esc(v.les.name)}</button>.</span>`:'';
+  let L=v.les; if(typeof L==='string'){ const x=(DATA.lessons||[]).find(z=>z.id===L); L=x?{id:L,name:`Module ${x.m}, Topic ${x.t}, Lesson ${x.l}: ${x.title}`}:null; }
+  const les=L?` <span class="crles">${L.same?'Same model as':'Taught in'} <button class="lk" data-id="${L.id}">${esc(L.name)}</button>.</span>`:'';
   return `<div class="cravis">
     <figure class="crfig"><b class="crh"><span>R</span>What it looks like</b>${rep}<figcaption>${v.cap}${les}</figcaption></figure>
     <div class="crwork"><b class="crh"><span>A</span>Worked example</b>${v.work}
@@ -13,8 +14,8 @@ function craTemplateHtml(code){
   const v=CRA_VIS[code]; if(!v||!v.tpl) return ''; const t=v.tpl;
   const css=`@page{size:letter;margin:0.6in}body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#000;margin:0}
     h1{font-size:22px;margin:0 0 4px}.nm{display:flex;gap:28px;margin:0 0 14px;font-size:14px}.nm span{flex:1;border-bottom:1px solid #000;padding-top:14px}
-    ol{margin:0 0 12px;padding-left:20px}li{margin:3px 0}svg{width:100%!important;height:auto!important;display:block;margin:4px 0 12px;max-height:5.2in}
-    .wr{border-bottom:1px solid #000;height:30px}.ft{margin-top:14px;font-size:11px;color:#555}`;
+    ol{margin:0 0 12px;padding-left:20px}li{margin:3px 0}svg{width:100%!important;height:auto!important;display:block;margin:4px 0 12px;max-height:5.2in}svg+svg,.two svg{max-height:3.5in}svg:has(+svg){max-height:3.3in}
+    .wr{border-bottom:1px solid #000;height:30px}.sfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.85em}.sfr span:first-child{border-bottom:1.3px solid #000;padding:0 2px}.ft{margin-top:14px;font-size:11px;color:#555}`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(t.title)}</title><style>${css}</style></head><body>
     <h1>${esc(t.title)}</h1><div class="nm"><span>Name</span><span>Date</span></div>
     <ol>${t.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${t.draw()}
