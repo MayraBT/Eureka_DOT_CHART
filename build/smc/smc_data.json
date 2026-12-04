@@ -1,0 +1,2652 @@
+{
+"g3": [
+{
+"adm": "SMC1",
+"label": "Q1 SMC 2026-27",
+"when": "early October 2026",
+"pdf": "https://drive.google.com/file/d/1ccaUeGjmm4HdSyn-RUNlMZCCRlj98J3H/view",
+"meta": {
+"n": 8500,
+"part": 88.62,
+"pts": 62.65
+},
+"items": [
+{
+"n": 1,
+"teks": [
+"3.2A"
+],
+"type": "GM",
+"pct": 62.58,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 2,
+"teks": [
+"3.5B"
+],
+"type": "MC",
+"pct": 66.52,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 16.82,
+"why": "7 groups of 4 (groups and size swapped)"
+},
+{
+"pct": 12.42,
+"why": "7 and 4 shown as the two parts"
+},
+{
+"pct": 4.18,
+"why": "28 in every part"
+}
+]
+},
+{
+"n": 3,
+"teks": [
+"3.4E"
+],
+"type": "MC",
+"pct": 71.09,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 4,
+"teks": [
+"3.2B"
+],
+"type": "MC",
+"pct": 51.25,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 23.32,
+"why": "\"two times\" (the digit is 2)"
+},
+{
+"pct": 13.87,
+"why": "direction reversed"
+},
+{
+"pct": 11.42,
+"why": "\"two times less\""
+}
+]
+},
+{
+"n": 5,
+"teks": [
+"3.2D"
+],
+"type": "MC",
+"pct": 65.09,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 13.48,
+"why": "skipped the thousands place"
+},
+{
+"pct": 11.51,
+"why": "same digits read as equal"
+},
+{
+"pct": 9.75,
+"why": "symbol misread"
+}
+]
+},
+{
+"n": 6,
+"teks": [
+"3.4A"
+],
+"type": "XCR",
+"pct": 55.79,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 3.2,
+"why": "no regrouping"
+},
+{
+"pct": 2.99,
+"why": "missed the ones regroup"
+},
+{
+"pct": 1.54,
+"why": "subtracted"
+}
+]
+},
+{
+"n": 7,
+"teks": [
+"3.4E"
+],
+"type": "MR",
+"pct": 60.18,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 8,
+"teks": [
+"3.5B"
+],
+"type": "MC",
+"pct": 61.93,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 15.67,
+"why": "multiplied"
+},
+{
+"pct": 14.41,
+"why": "added"
+},
+{
+"pct": 7.82,
+"why": "subtracted"
+}
+]
+},
+{
+"n": 9,
+"teks": [
+"3.4K"
+],
+"type": "XCR",
+"pct": 59.41,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 1.33,
+"why": "9 × 9"
+},
+{
+"pct": 1.19,
+"why": "off by one"
+}
+]
+},
+{
+"n": 10,
+"teks": [
+"3.7E"
+],
+"type": "IC",
+"pct": null,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 11,
+"teks": [
+"3.2A"
+],
+"type": "MC",
+"pct": 41.26,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 26.41,
+"why": "15 tens looked wrong (it is 150, true)"
+},
+{
+"pct": 20.05,
+"why": "20 thousands looked wrong (true)"
+},
+{
+"pct": 12.09,
+"why": "standard form (true)"
+}
+]
+},
+{
+"n": 12,
+"teks": [
+"3.4K"
+],
+"type": "GM",
+"pct": 53.79,
+"note": null,
+"other": null,
+"wrong": []
+}
+]
+}
+],
+"g4": [
+{
+"adm": "SMC1",
+"label": "Q1 SMC 2026-27",
+"when": "early October 2026",
+"pdf": "https://drive.google.com/file/d/1YUNtmpPpdAPlx9-615iSYc6QJyCmnuuq/view",
+"meta": {
+"n": 8496,
+"part": 89.22,
+"pts": 68.79
+},
+"items": [
+{
+"n": 1,
+"teks": [
+"4.2A"
+],
+"type": "IC",
+"pct": 64.8,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 2,
+"teks": [
+"4.2B"
+],
+"type": "GM",
+"pct": 84.06,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 3,
+"teks": [
+"4.2C"
+],
+"type": "MC",
+"pct": 56.3,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 24.48,
+"why": "least to most"
+},
+{
+"pct": 11.01,
+"why": "compared the last digits (270 > 207)"
+}
+]
+},
+{
+"n": 4,
+"teks": [
+"4.5A"
+],
+"type": "MC",
+"pct": 72.89,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 5,
+"teks": [
+"4.2D"
+],
+"type": "MC",
+"pct": 75.13,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 6,
+"teks": [
+"4.4A"
+],
+"type": "IC",
+"pct": 83.03,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 5.94,
+"why": "no regrouping"
+},
+{
+"pct": 5.64,
+"why": "popcorn + pizza"
+},
+{
+"pct": 5.34,
+"why": "subtracted"
+}
+]
+},
+{
+"n": 7,
+"teks": [
+"4.8C"
+],
+"type": "IC",
+"pct": 64.56,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 24.59,
+"why": "did not regroup 1,000 g as 1 kg"
+},
+{
+"pct": 11.91,
+"why": "subtracted the grams"
+}
+]
+},
+{
+"n": 8,
+"teks": [
+"4.4C"
+],
+"type": "IC",
+"pct": 67.46,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 17.89,
+"why": "read the 3 tens as 3"
+}
+]
+},
+{
+"n": 9,
+"teks": [
+"4.4G"
+],
+"type": "GM",
+"pct": 72.69,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 10,
+"teks": [
+"4.2B"
+],
+"type": "MR",
+"pct": 61.04,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 18.04,
+"why": "eighty-two thousand"
+},
+{
+"pct": 10.66,
+"why": "2 × 10,000"
+},
+{
+"pct": 9.37,
+"why": "starts at hundred thousands"
+}
+]
+},
+{
+"n": 11,
+"teks": [
+"4.5A"
+],
+"type": "MC",
+"pct": 29.8,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 39.32,
+"why": "subtract, then add the 2nd session"
+},
+{
+"pct": 15.48,
+"why": "adds sessions 1 and 2"
+},
+{
+"pct": 15.32,
+"why": "adds everything"
+}
+]
+},
+{
+"n": 12,
+"teks": [
+"4.4A"
+],
+"type": "IC",
+"pct": 56.25,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 30.51,
+"why": "added instead"
+},
+{
+"pct": 7.43,
+"why": "smaller digit from larger"
+}
+]
+},
+{
+"n": 13,
+"teks": [
+"4.8C"
+],
+"type": "MC",
+"pct": 50.06,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 30.9,
+"why": "added (2,926 + 749)"
+}
+]
+}
+]
+}
+],
+"g5": [
+{
+"adm": "SMC1",
+"label": "Q1 SMC 2026-27",
+"when": "early October 2026",
+"pdf": "https://drive.google.com/file/d/1z2yO0pFimHGxsx7T4olne6xvT9sDiCNW/view",
+"meta": {
+"n": 8712,
+"part": 89.67,
+"pts": 69.45
+},
+"items": [
+{
+"n": 1,
+"teks": [
+"5.2A"
+],
+"type": "MC",
+"pct": 77.75,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 10.26,
+"why": "6 × 0.01 (skipped the 0)"
+}
+]
+},
+{
+"n": 2,
+"teks": [
+"5.2B"
+],
+"type": "MC",
+"pct": 63.88,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 18.03,
+"why": "173.40 first (fewer digits)"
+},
+{
+"pct": 9.07,
+"why": "greatest to least"
+}
+]
+},
+{
+"n": 3,
+"teks": [
+"5.2C"
+],
+"type": "MC",
+"pct": 68.78,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 4,
+"teks": [
+"5.3G"
+],
+"type": "IC",
+"pct": 78.26,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 5,
+"teks": [
+"5.3A"
+],
+"type": "IC",
+"pct": 57.54,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 6,
+"teks": [
+"5.4F"
+],
+"type": "IC",
+"pct": 82.86,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 7,
+"teks": [
+"5.3D"
+],
+"type": "MC",
+"pct": 76.94,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 8,
+"teks": [
+"5.3E"
+],
+"type": "XCR",
+"pct": 60.54,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 4.98,
+"why": "2 + 4.8 (lost the 70)"
+},
+{
+"pct": 4.8,
+"why": "decimal one place off"
+}
+]
+},
+{
+"n": 9,
+"teks": [
+"5.3F"
+],
+"type": "MC",
+"pct": 54.87,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 10,
+"teks": [
+"5.2B"
+],
+"type": "MR",
+"pct": 64.0,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 18.6,
+"why": "11.808 looks bigger (more digits)"
+},
+{
+"pct": 12.08,
+"why": "103.09 looks bigger (more digits)"
+},
+{
+"pct": 11.99,
+"why": "38.06 looks bigger (more digits)"
+}
+]
+},
+{
+"n": 11,
+"teks": [
+"5.3G"
+],
+"type": "XCR",
+"pct": 50.59,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 13.43,
+"why": "multiplied 6.80 × 4"
+},
+{
+"pct": 2.39,
+"why": "same"
+},
+{
+"pct": 1.38,
+"why": "added 4"
+}
+]
+},
+{
+"n": 12,
+"teks": [
+"5.3D"
+],
+"type": "MC",
+"pct": 67.26,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 12.55,
+"why": "2400 written as 240"
+},
+{
+"pct": 10.31,
+"why": "180 written as 18"
+}
+]
+},
+{
+"n": 13,
+"teks": [
+"5.4F"
+],
+"type": "MR",
+"pct": 55.15,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 23.71,
+"why": "72 ÷ 3 = 24 is inside it"
+}
+]
+}
+]
+}
+],
+"g6": [
+{
+"adm": "SMC1",
+"label": "Q1 SMC 2026-27",
+"when": "early October 2026",
+"pdf": "https://drive.google.com/file/d/1Auzj_3ItU84jE0etJm92pjkagSoE9GhZ/view",
+"meta": {
+"n": 8251,
+"part": 94.34,
+"pts": 57.89
+},
+"items": [
+{
+"n": 1,
+"teks": [
+"6.2D"
+],
+"type": "MC",
+"pct": 43.74,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 24.47,
+"why": "least to greatest"
+},
+{
+"pct": 18.65,
+"why": "put 2/3 above 6/8"
+},
+{
+"pct": 13.0,
+"why": "table's order"
+}
+]
+},
+{
+"n": 2,
+"teks": [
+"6.3E"
+],
+"type": "IC",
+"pct": 75.37,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 18.49,
+"why": "21.6 − 1.2"
+}
+]
+},
+{
+"n": 3,
+"teks": [
+"6.4B"
+],
+"type": "MC",
+"pct": 63.37,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 17.21,
+"why": "31.50 + 78.75 (7 orders)"
+}
+]
+},
+{
+"n": 4,
+"teks": [
+"6.4C"
+],
+"type": "MR",
+"pct": 42.78,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 5,
+"teks": [
+"6.5A"
+],
+"type": "MC",
+"pct": 87.75,
+"note": "A or B",
+"other": null,
+"wrong": []
+},
+{
+"n": 6,
+"teks": [
+"6.8D"
+],
+"type": "XCR",
+"pct": 32.61,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 7,
+"teks": [
+"6.4B"
+],
+"type": "GM",
+"pct": 49.3,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 8,
+"teks": [
+"6.2D"
+],
+"type": "MC",
+"pct": 53.18,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 17.78,
+"why": "greatest to least"
+},
+{
+"pct": 16.11,
+"why": "150% placed first"
+},
+{
+"pct": 12.73,
+"why": "150% placed first"
+}
+]
+},
+{
+"n": 9,
+"teks": [
+"6.6C"
+],
+"type": "MC",
+"pct": 72.11,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 10,
+"teks": [
+"6.8A"
+],
+"type": "MC",
+"pct": 49.3,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 25.91,
+"why": "6 + 6 = 12, not greater"
+},
+{
+"pct": 15.14,
+"why": "5 + 6 < 12"
+}
+]
+},
+{
+"n": 11,
+"teks": [
+"6.8B"
+],
+"type": "MC",
+"pct": 53.11,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 22.05,
+"why": "height and slanted side switched"
+}
+]
+},
+{
+"n": 12,
+"teks": [
+"6.3E"
+],
+"type": "IC",
+"pct": 70.61,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 15.31,
+"why": "decimal placement"
+},
+{
+"pct": 11.67,
+"why": "23.56 − 19"
+}
+]
+},
+{
+"n": 13,
+"teks": [
+"6.6C"
+],
+"type": "MC",
+"pct": 40.61,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 14,
+"teks": [
+"6.8D"
+],
+"type": "HS",
+"pct": 38.46,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 15,
+"teks": [
+"7.9C"
+],
+"type": "GM",
+"pct": 41.69,
+"note": null,
+"other": null,
+"wrong": []
+}
+]
+}
+],
+"a7": [
+{
+"adm": "SMC1",
+"label": "Q1 SMC 2026-27",
+"when": "early October 2026",
+"pdf": "https://drive.google.com/file/d/1pjywH02i-da-yxD7m3M8zt1nvG2-eGtV/view",
+"meta": {
+"n": 7776,
+"part": 95.15,
+"pts": 50.75
+},
+"items": [
+{
+"n": 1,
+"teks": [
+"8.3A"
+],
+"type": "MC",
+"pct": 52.55,
+"note": null,
+"other": [
+"Grade 8",
+34.59
+],
+"wrong": []
+},
+{
+"n": 2,
+"teks": [
+"8.3B"
+],
+"type": "MC",
+"pct": 43.81,
+"note": null,
+"other": [
+"Grade 8",
+28.01
+],
+"wrong": [
+{
+"pct": 23.7,
+"why": "thinks dilation changes angles"
+},
+{
+"pct": 20.34,
+"why": "thinks dilation changes angles"
+},
+{
+"pct": 12.06,
+"why": "used 2, not 0.5"
+}
+]
+},
+{
+"n": 3,
+"teks": [
+"8.3C"
+],
+"type": "GM",
+"pct": 60.97,
+"note": null,
+"other": [
+"Grade 8",
+41.32
+],
+"wrong": []
+},
+{
+"n": 4,
+"teks": [
+"8.3C"
+],
+"type": "IC",
+"pct": 53.51,
+"note": null,
+"other": [
+"Grade 8",
+41.32
+],
+"wrong": [
+{
+"pct": 26.22,
+"why": "subtracts: a translation"
+},
+{
+"pct": 10.64,
+"why": "4/3 is the reciprocal"
+},
+{
+"pct": 9.52,
+"why": "scales y only"
+}
+]
+},
+{
+"n": 5,
+"teks": [
+"8.4B"
+],
+"type": "GF",
+"pct": 41.65,
+"note": null,
+"other": [
+"Grade 8",
+13.74
+],
+"wrong": []
+},
+{
+"n": 6,
+"teks": [
+"8.4B"
+],
+"type": "MC",
+"pct": 58.67,
+"note": null,
+"other": [
+"Grade 8",
+47.14
+],
+"wrong": [
+{
+"pct": 29.22,
+"why": "inches and books switched"
+},
+{
+"pct": 6.74,
+"why": "slope 0"
+},
+{
+"pct": 5.26,
+"why": "undefined slope"
+}
+]
+},
+{
+"n": 7,
+"teks": [
+"8.4C"
+],
+"type": "IC",
+"pct": 30.34,
+"note": null,
+"other": [
+"Grade 8",
+18.08
+],
+"wrong": [
+{
+"pct": 34.13,
+"why": "100 is the value at month 1"
+},
+{
+"pct": 29.87,
+"why": "100 is the month 1 value"
+},
+{
+"pct": 22.54,
+"why": "60 is the start"
+}
+]
+},
+{
+"n": 8,
+"teks": [
+"8.4C"
+],
+"type": "GM",
+"pct": 30.79,
+"note": null,
+"other": [
+"Grade 8",
+17.94
+],
+"wrong": []
+},
+{
+"n": 9,
+"teks": [
+"8.4C"
+],
+"type": "GM",
+"pct": 36.03,
+"note": null,
+"other": [
+"Grade 8",
+22.14
+],
+"wrong": []
+},
+{
+"n": 10,
+"teks": [
+"8.5A"
+],
+"type": "MR",
+"pct": 53.5,
+"note": null,
+"other": [
+"Grade 8",
+30.44
+],
+"wrong": [
+{
+"pct": 18.42,
+"why": "1/25 = 0.04, not 0.25"
+},
+{
+"pct": 7.35,
+"why": "doubles the rate"
+}
+]
+},
+{
+"n": 11,
+"teks": [
+"8.8D"
+],
+"type": "IC",
+"pct": 45.78,
+"note": null,
+"other": [
+"Grade 8",
+30.49
+],
+"wrong": [
+{
+"pct": 25.51,
+"why": "thinks they add to 180"
+},
+{
+"pct": 17.82,
+"why": "thinks they add to 90"
+},
+{
+"pct": 14.71,
+"why": "180 − 126"
+}
+]
+},
+{
+"n": 12,
+"teks": [
+"8.10A"
+],
+"type": "MC",
+"pct": 56.64,
+"note": null,
+"other": [
+"Grade 8",
+40.98
+],
+"wrong": [
+{
+"pct": 19.83,
+"why": "rotation angle read as angle sum"
+},
+{
+"pct": 13.18,
+"why": "thinks rotation changes shape"
+}
+]
+},
+{
+"n": 13,
+"teks": [
+"8.10C"
+],
+"type": "MC",
+"pct": 48.08,
+"note": null,
+"other": [
+"Grade 8",
+36.69
+],
+"wrong": [
+{
+"pct": 25.64,
+"why": "signs reversed (A back to A)"
+},
+{
+"pct": 10.85,
+"why": "multiplies instead of adding"
+}
+]
+},
+{
+"n": 14,
+"teks": [
+"8.10C"
+],
+"type": "GM",
+"pct": 60.26,
+"note": null,
+"other": [
+"Grade 8",
+44.94
+],
+"wrong": []
+},
+{
+"n": 15,
+"teks": [
+"8.10C"
+],
+"type": "IC",
+"pct": 40.96,
+"note": null,
+"other": [
+"Grade 8",
+34.54
+],
+"wrong": [
+{
+"pct": 24.56,
+"why": "(−x, −y) is 180°"
+},
+{
+"pct": 20.45,
+"why": "(y, −x) is 90° clockwise"
+},
+{
+"pct": 13.53,
+"why": "a reflection"
+}
+]
+}
+]
+}
+],
+"g8": [
+{
+"adm": "SMC1",
+"label": "Q1 SMC 2026-27",
+"when": "early October 2026",
+"pdf": "https://drive.google.com/file/d/1pjywH02i-da-yxD7m3M8zt1nvG2-eGtV/view",
+"meta": {
+"n": 2096,
+"part": 87.66,
+"pts": 34.83
+},
+"items": [
+{
+"n": 1,
+"teks": [
+"8.3A"
+],
+"type": "MC",
+"pct": 34.59,
+"note": null,
+"other": [
+"7th Advanced",
+52.55
+],
+"wrong": []
+},
+{
+"n": 2,
+"teks": [
+"8.3B"
+],
+"type": "MC",
+"pct": 28.01,
+"note": null,
+"other": [
+"7th Advanced",
+43.81
+],
+"wrong": [
+{
+"pct": 28.15,
+"why": "thinks dilation changes angles"
+},
+{
+"pct": 27.58,
+"why": "thinks dilation changes angles"
+},
+{
+"pct": 15.94,
+"why": "used 2, not 0.5"
+}
+]
+},
+{
+"n": 3,
+"teks": [
+"8.3C"
+],
+"type": "GM",
+"pct": 41.32,
+"note": null,
+"other": [
+"7th Advanced",
+60.97
+],
+"wrong": []
+},
+{
+"n": 4,
+"teks": [
+"8.3C"
+],
+"type": "IC",
+"pct": 41.32,
+"note": null,
+"other": [
+"7th Advanced",
+53.51
+],
+"wrong": [
+{
+"pct": 29.34,
+"why": "subtracts: a translation"
+},
+{
+"pct": 15.74,
+"why": "scales y only"
+},
+{
+"pct": 13.22,
+"why": "4/3 is the reciprocal"
+}
+]
+},
+{
+"n": 5,
+"teks": [
+"8.4B"
+],
+"type": "GF",
+"pct": 13.74,
+"note": null,
+"other": [
+"7th Advanced",
+41.65
+],
+"wrong": []
+},
+{
+"n": 6,
+"teks": [
+"8.4B"
+],
+"type": "MC",
+"pct": 47.14,
+"note": null,
+"other": [
+"7th Advanced",
+58.67
+],
+"wrong": [
+{
+"pct": 32.97,
+"why": "inches and books switched"
+},
+{
+"pct": 8.83,
+"why": "undefined slope"
+},
+{
+"pct": 8.11,
+"why": "slope 0"
+}
+]
+},
+{
+"n": 7,
+"teks": [
+"8.4C"
+],
+"type": "IC",
+"pct": 18.08,
+"note": null,
+"other": [
+"7th Advanced",
+30.34
+],
+"wrong": [
+{
+"pct": 33.59,
+"why": "100 is the month 1 value"
+},
+{
+"pct": 33.55,
+"why": "100 is the value at month 1"
+},
+{
+"pct": 30.55,
+"why": "60 is the start"
+}
+]
+},
+{
+"n": 8,
+"teks": [
+"8.4C"
+],
+"type": "GM",
+"pct": 17.94,
+"note": null,
+"other": [
+"7th Advanced",
+30.79
+],
+"wrong": []
+},
+{
+"n": 9,
+"teks": [
+"8.4C"
+],
+"type": "GM",
+"pct": 22.14,
+"note": null,
+"other": [
+"7th Advanced",
+36.03
+],
+"wrong": []
+},
+{
+"n": 10,
+"teks": [
+"8.5A"
+],
+"type": "MR",
+"pct": 30.44,
+"note": null,
+"other": [
+"7th Advanced",
+53.5
+],
+"wrong": [
+{
+"pct": 25.0,
+"why": "1/25 = 0.04, not 0.25"
+},
+{
+"pct": 14.08,
+"why": "doubles the rate"
+}
+]
+},
+{
+"n": 11,
+"teks": [
+"8.8D"
+],
+"type": "IC",
+"pct": 30.49,
+"note": null,
+"other": [
+"7th Advanced",
+45.78
+],
+"wrong": [
+{
+"pct": 27.82,
+"why": "thinks they add to 180"
+},
+{
+"pct": 20.51,
+"why": "thinks they add to 90"
+},
+{
+"pct": 14.84,
+"why": "180 − 126"
+}
+]
+},
+{
+"n": 12,
+"teks": [
+"8.10A"
+],
+"type": "MC",
+"pct": 40.98,
+"note": null,
+"other": [
+"7th Advanced",
+56.64
+],
+"wrong": [
+{
+"pct": 27.67,
+"why": "rotation angle read as angle sum"
+},
+{
+"pct": 15.7,
+"why": "thinks rotation changes shape"
+}
+]
+},
+{
+"n": 13,
+"teks": [
+"8.10C"
+],
+"type": "MC",
+"pct": 36.69,
+"note": null,
+"other": [
+"7th Advanced",
+48.08
+],
+"wrong": [
+{
+"pct": 28.82,
+"why": "signs reversed (A back to A)"
+},
+{
+"pct": 15.55,
+"why": "multiplies instead of adding"
+}
+]
+},
+{
+"n": 14,
+"teks": [
+"8.10C"
+],
+"type": "GM",
+"pct": 44.94,
+"note": null,
+"other": [
+"7th Advanced",
+60.26
+],
+"wrong": []
+},
+{
+"n": 15,
+"teks": [
+"8.10C"
+],
+"type": "IC",
+"pct": 34.54,
+"note": null,
+"other": [
+"7th Advanced",
+40.96
+],
+"wrong": [
+{
+"pct": 25.57,
+"why": "(y, −x) is 90° clockwise"
+},
+{
+"pct": 23.0,
+"why": "(−x, −y) is 180°"
+},
+{
+"pct": 15.84,
+"why": "a reflection"
+}
+]
+}
+]
+}
+],
+"a1ms": [
+{
+"adm": "SMC1",
+"label": "Q1 SMC 2026-27",
+"when": "early October 2026",
+"pdf": "https://drive.google.com/file/d/1lBjOng3fZbwtGIw7kPzEOwwc8XFCDY0L/view",
+"meta": {
+"n": 9579,
+"part": 90.44,
+"pts": 50.21
+},
+"items": [
+{
+"n": 1,
+"teks": [
+"A.2A"
+],
+"type": "MC",
+"pct": 57.73,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 26.38,
+"why": "continuous range for a discrete situation"
+},
+{
+"pct": 8.5,
+"why": "domain, not range"
+},
+{
+"pct": 7.23,
+"why": "domain, not range"
+}
+]
+},
+{
+"n": 2,
+"teks": [
+"A.3C"
+],
+"type": "GF",
+"pct": 19.11,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 3,
+"teks": [
+"A.7A"
+],
+"type": "IC",
+"pct": 54.52,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 24.91,
+"why": "y-value of the vertex"
+},
+{
+"pct": 12.75,
+"why": "x-intercept"
+}
+]
+},
+{
+"n": 4,
+"teks": [
+"A.2A"
+],
+"type": "MC",
+"pct": 54.71,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 24.05,
+"why": "continuous, “or” instead of “and”"
+},
+{
+"pct": 12.97,
+"why": "domain and range switched"
+},
+{
+"pct": 8.01,
+"why": "all real numbers"
+}
+]
+},
+{
+"n": 5,
+"teks": [
+"A.4A"
+],
+"type": "IC",
+"pct": 66.88,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 20.64,
+"why": "the 2022 dip read as weak"
+}
+]
+},
+{
+"n": 6,
+"teks": [
+"A.9D"
+],
+"type": "IC",
+"pct": 60.17,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 19.98,
+"why": "a different horizontal line"
+},
+{
+"pct": 13.94,
+"why": "a vertical line"
+},
+{
+"pct": 5.53,
+"why": "a vertical line"
+}
+]
+},
+{
+"n": 7,
+"teks": [
+"A.4C"
+],
+"type": "GM",
+"pct": 72.65,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 8,
+"teks": [
+"A.6A"
+],
+"type": "MC",
+"pct": 39.52,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 23.91,
+"why": "x ≤ −5, wrong direction"
+},
+{
+"pct": 22.82,
+"why": "range y ≥ −5, not the domain"
+}
+]
+},
+{
+"n": 9,
+"teks": [
+"A.3C"
+],
+"type": "HS",
+"pct": 44.03,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 18.67,
+"why": "sign of the y-intercept"
+},
+{
+"pct": 10.11,
+"why": "wrong slope"
+}
+]
+},
+{
+"n": 10,
+"teks": [
+"A.7A"
+],
+"type": "MC",
+"pct": 37.1,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 11,
+"teks": [
+"A.9A"
+],
+"type": "MC",
+"pct": 34.5,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 27.89,
+"why": "used the base 5 as a bound"
+},
+{
+"pct": 21.15,
+"why": "negative coefficient read as limiting x"
+},
+{
+"pct": 15.94,
+"why": "negative coefficient read as limiting x"
+}
+]
+},
+{
+"n": 12,
+"teks": [
+"A.9D"
+],
+"type": "MC",
+"pct": 48.12,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 25.59,
+"why": "the 15% rate used as the asymptote"
+},
+{
+"pct": 11.3,
+"why": "value after 1 year (1300 × 0.85)"
+}
+]
+},
+{
+"n": 13,
+"teks": [
+"A.6A"
+],
+"type": "IC",
+"pct": 38.89,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 25.59,
+"why": "range values written with x"
+},
+{
+"pct": 20.83,
+"why": "open endpoint at −8"
+},
+{
+"pct": 14.0,
+"why": "the domain, not the range"
+}
+]
+},
+{
+"n": 14,
+"teks": [
+"A.2A"
+],
+"type": "MC",
+"pct": 57.51,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 18.52,
+"why": "endpoints flipped"
+},
+{
+"pct": 12.17,
+"why": "domain and range switched"
+},
+{
+"pct": 11.09,
+"why": "switched and flipped"
+}
+]
+},
+{
+"n": 15,
+"teks": [
+"A.12A"
+],
+"type": "MC",
+"pct": 74.07,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 16,
+"teks": [
+"A.3C"
+],
+"type": "IC",
+"pct": 53.72,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 23.94,
+"why": "the y-intercept"
+},
+{
+"pct": 16.39,
+"why": "sign error"
+}
+]
+},
+{
+"n": 17,
+"teks": [
+"A.12C"
+],
+"type": "MC",
+"pct": 56.46,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 18.53,
+"why": "added 9"
+},
+{
+"pct": 12.69,
+"why": "divided by −9"
+},
+{
+"pct": 11.5,
+"why": "divided by 9"
+}
+]
+},
+{
+"n": 18,
+"teks": [
+"A.12D"
+],
+"type": "GM",
+"pct": 23.53,
+"note": null,
+"other": null,
+"wrong": []
+}
+]
+}
+],
+"a1hs": [
+{
+"adm": "SMC1",
+"label": "Q1 SMC 2026-27",
+"when": "early October 2026",
+"pdf": "https://drive.google.com/file/d/1lBjOng3fZbwtGIw7kPzEOwwc8XFCDY0L/view",
+"meta": {
+"n": 9579,
+"part": 90.44,
+"pts": 50.21
+},
+"items": [
+{
+"n": 1,
+"teks": [
+"A.2A"
+],
+"type": "MC",
+"pct": 57.73,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 26.38,
+"why": "continuous range for a discrete situation"
+},
+{
+"pct": 8.5,
+"why": "domain, not range"
+},
+{
+"pct": 7.23,
+"why": "domain, not range"
+}
+]
+},
+{
+"n": 2,
+"teks": [
+"A.3C"
+],
+"type": "GF",
+"pct": 19.11,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 3,
+"teks": [
+"A.7A"
+],
+"type": "IC",
+"pct": 54.52,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 24.91,
+"why": "y-value of the vertex"
+},
+{
+"pct": 12.75,
+"why": "x-intercept"
+}
+]
+},
+{
+"n": 4,
+"teks": [
+"A.2A"
+],
+"type": "MC",
+"pct": 54.71,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 24.05,
+"why": "continuous, “or” instead of “and”"
+},
+{
+"pct": 12.97,
+"why": "domain and range switched"
+},
+{
+"pct": 8.01,
+"why": "all real numbers"
+}
+]
+},
+{
+"n": 5,
+"teks": [
+"A.4A"
+],
+"type": "IC",
+"pct": 66.88,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 20.64,
+"why": "the 2022 dip read as weak"
+}
+]
+},
+{
+"n": 6,
+"teks": [
+"A.9D"
+],
+"type": "IC",
+"pct": 60.17,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 19.98,
+"why": "a different horizontal line"
+},
+{
+"pct": 13.94,
+"why": "a vertical line"
+},
+{
+"pct": 5.53,
+"why": "a vertical line"
+}
+]
+},
+{
+"n": 7,
+"teks": [
+"A.4C"
+],
+"type": "GM",
+"pct": 72.65,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 8,
+"teks": [
+"A.6A"
+],
+"type": "MC",
+"pct": 39.52,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 23.91,
+"why": "x ≤ −5, wrong direction"
+},
+{
+"pct": 22.82,
+"why": "range y ≥ −5, not the domain"
+}
+]
+},
+{
+"n": 9,
+"teks": [
+"A.3C"
+],
+"type": "HS",
+"pct": 44.03,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 18.67,
+"why": "sign of the y-intercept"
+},
+{
+"pct": 10.11,
+"why": "wrong slope"
+}
+]
+},
+{
+"n": 10,
+"teks": [
+"A.7A"
+],
+"type": "MC",
+"pct": 37.1,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 11,
+"teks": [
+"A.9A"
+],
+"type": "MC",
+"pct": 34.5,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 27.89,
+"why": "used the base 5 as a bound"
+},
+{
+"pct": 21.15,
+"why": "negative coefficient read as limiting x"
+},
+{
+"pct": 15.94,
+"why": "negative coefficient read as limiting x"
+}
+]
+},
+{
+"n": 12,
+"teks": [
+"A.9D"
+],
+"type": "MC",
+"pct": 48.12,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 25.59,
+"why": "the 15% rate used as the asymptote"
+},
+{
+"pct": 11.3,
+"why": "value after 1 year (1300 × 0.85)"
+}
+]
+},
+{
+"n": 13,
+"teks": [
+"A.6A"
+],
+"type": "IC",
+"pct": 38.89,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 25.59,
+"why": "range values written with x"
+},
+{
+"pct": 20.83,
+"why": "open endpoint at −8"
+},
+{
+"pct": 14.0,
+"why": "the domain, not the range"
+}
+]
+},
+{
+"n": 14,
+"teks": [
+"A.2A"
+],
+"type": "MC",
+"pct": 57.51,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 18.52,
+"why": "endpoints flipped"
+},
+{
+"pct": 12.17,
+"why": "domain and range switched"
+},
+{
+"pct": 11.09,
+"why": "switched and flipped"
+}
+]
+},
+{
+"n": 15,
+"teks": [
+"A.12A"
+],
+"type": "MC",
+"pct": 74.07,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 16,
+"teks": [
+"A.3C"
+],
+"type": "IC",
+"pct": 53.72,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 23.94,
+"why": "the y-intercept"
+},
+{
+"pct": 16.39,
+"why": "sign error"
+}
+]
+},
+{
+"n": 17,
+"teks": [
+"A.12C"
+],
+"type": "MC",
+"pct": 56.46,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 18.53,
+"why": "added 9"
+},
+{
+"pct": 12.69,
+"why": "divided by −9"
+},
+{
+"pct": 11.5,
+"why": "divided by 9"
+}
+]
+},
+{
+"n": 18,
+"teks": [
+"A.12D"
+],
+"type": "GM",
+"pct": 23.53,
+"note": null,
+"other": null,
+"wrong": []
+}
+]
+}
+],
+"a1hsadv": [
+{
+"adm": "SMC1",
+"label": "Q1 SMC 2026-27",
+"when": "early October 2026",
+"pdf": "https://drive.google.com/file/d/1lBjOng3fZbwtGIw7kPzEOwwc8XFCDY0L/view",
+"meta": {
+"n": 9579,
+"part": 90.44,
+"pts": 50.21
+},
+"items": [
+{
+"n": 1,
+"teks": [
+"A.2A"
+],
+"type": "MC",
+"pct": 57.73,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 26.38,
+"why": "continuous range for a discrete situation"
+},
+{
+"pct": 8.5,
+"why": "domain, not range"
+},
+{
+"pct": 7.23,
+"why": "domain, not range"
+}
+]
+},
+{
+"n": 2,
+"teks": [
+"A.3C"
+],
+"type": "GF",
+"pct": 19.11,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 3,
+"teks": [
+"A.7A"
+],
+"type": "IC",
+"pct": 54.52,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 24.91,
+"why": "y-value of the vertex"
+},
+{
+"pct": 12.75,
+"why": "x-intercept"
+}
+]
+},
+{
+"n": 4,
+"teks": [
+"A.2A"
+],
+"type": "MC",
+"pct": 54.71,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 24.05,
+"why": "continuous, “or” instead of “and”"
+},
+{
+"pct": 12.97,
+"why": "domain and range switched"
+},
+{
+"pct": 8.01,
+"why": "all real numbers"
+}
+]
+},
+{
+"n": 5,
+"teks": [
+"A.4A"
+],
+"type": "IC",
+"pct": 66.88,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 20.64,
+"why": "the 2022 dip read as weak"
+}
+]
+},
+{
+"n": 6,
+"teks": [
+"A.9D"
+],
+"type": "IC",
+"pct": 60.17,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 19.98,
+"why": "a different horizontal line"
+},
+{
+"pct": 13.94,
+"why": "a vertical line"
+},
+{
+"pct": 5.53,
+"why": "a vertical line"
+}
+]
+},
+{
+"n": 7,
+"teks": [
+"A.4C"
+],
+"type": "GM",
+"pct": 72.65,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 8,
+"teks": [
+"A.6A"
+],
+"type": "MC",
+"pct": 39.52,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 23.91,
+"why": "x ≤ −5, wrong direction"
+},
+{
+"pct": 22.82,
+"why": "range y ≥ −5, not the domain"
+}
+]
+},
+{
+"n": 9,
+"teks": [
+"A.3C"
+],
+"type": "HS",
+"pct": 44.03,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 18.67,
+"why": "sign of the y-intercept"
+},
+{
+"pct": 10.11,
+"why": "wrong slope"
+}
+]
+},
+{
+"n": 10,
+"teks": [
+"A.7A"
+],
+"type": "MC",
+"pct": 37.1,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 11,
+"teks": [
+"A.9A"
+],
+"type": "MC",
+"pct": 34.5,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 27.89,
+"why": "used the base 5 as a bound"
+},
+{
+"pct": 21.15,
+"why": "negative coefficient read as limiting x"
+},
+{
+"pct": 15.94,
+"why": "negative coefficient read as limiting x"
+}
+]
+},
+{
+"n": 12,
+"teks": [
+"A.9D"
+],
+"type": "MC",
+"pct": 48.12,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 25.59,
+"why": "the 15% rate used as the asymptote"
+},
+{
+"pct": 11.3,
+"why": "value after 1 year (1300 × 0.85)"
+}
+]
+},
+{
+"n": 13,
+"teks": [
+"A.6A"
+],
+"type": "IC",
+"pct": 38.89,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 25.59,
+"why": "range values written with x"
+},
+{
+"pct": 20.83,
+"why": "open endpoint at −8"
+},
+{
+"pct": 14.0,
+"why": "the domain, not the range"
+}
+]
+},
+{
+"n": 14,
+"teks": [
+"A.2A"
+],
+"type": "MC",
+"pct": 57.51,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 18.52,
+"why": "endpoints flipped"
+},
+{
+"pct": 12.17,
+"why": "domain and range switched"
+},
+{
+"pct": 11.09,
+"why": "switched and flipped"
+}
+]
+},
+{
+"n": 15,
+"teks": [
+"A.12A"
+],
+"type": "MC",
+"pct": 74.07,
+"note": null,
+"other": null,
+"wrong": []
+},
+{
+"n": 16,
+"teks": [
+"A.3C"
+],
+"type": "IC",
+"pct": 53.72,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 23.94,
+"why": "the y-intercept"
+},
+{
+"pct": 16.39,
+"why": "sign error"
+}
+]
+},
+{
+"n": 17,
+"teks": [
+"A.12C"
+],
+"type": "MC",
+"pct": 56.46,
+"note": null,
+"other": null,
+"wrong": [
+{
+"pct": 18.53,
+"why": "added 9"
+},
+{
+"pct": 12.69,
+"why": "divided by −9"
+},
+{
+"pct": 11.5,
+"why": "divided by 9"
+}
+]
+},
+{
+"n": 18,
+"teks": [
+"A.12D"
+],
+"type": "GM",
+"pct": 23.53,
+"note": null,
+"other": null,
+"wrong": []
+}
+]
+}
+]
+}
