@@ -38,6 +38,7 @@ css = '''
   .sfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 1px;font-size:.9em}
   .sfr span:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
   .tplbtn{margin-top:4px;font:inherit;font-size:14px;border:1.5px solid var(--navy,#1f3a5f);color:var(--navy,#1f3a5f);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+  .tplrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.tplrow .tplbtn{margin-top:0}.tplbtn.ex{border-style:dashed}
   .cra:has(+ .cravis){border-radius:10px 10px 0 0}
   @media (max-width:820px){.cravis{grid-template-columns:1fr}.cravis>*+*{border-left:0;border-top:1px solid var(--line)}}
   @media print{.tplbtn{display:none}.cravis{grid-template-columns:3fr 2fr!important;break-inside:avoid}}
@@ -47,21 +48,21 @@ s = s.replace('</style>', css, 1)
 HELPS = [
  # Carnegie: Quick tour line
  ("what concrete–representational–abstract looks like, assessing",
-  "what concrete–representational–abstract looks like (with a drawn diagram, a worked example and a printable student template), assessing"),
+  "what concrete–representational–abstract looks like (with a drawn diagram, a worked example, and a printable student template with an exemplar), assessing"),
  # Carnegie: Teaching moves topic
  ("<b>Concrete → Representational → Abstract</b>: possible tools and models for each stage, and what connected student work can look like.`,",
   "<b>Concrete → Representational → Abstract</b>: possible tools and models for each stage, and what connected student work can look like.`,\n"
-  "   `Under CRA, a drawn diagram shows the representational step and a worked example shows the abstract step. The caption names the lesson that teaches the standard. <b>Print student template</b> makes a one-page sheet where students draw their own model and write the equation.`,"),
+  "   `Under CRA, a drawn diagram shows the representational step and a worked example shows the abstract step. The caption names the lesson that teaches the standard. <b>Print student template</b> makes a one-page sheet where students draw their own model and write the equation. <b>Print exemplar</b> shows one possible completed page.`,"),
  # Carnegie: CRA topic
  ("soon:'For CRA ideas for one standard (tools, models, and how student work connects them), open the standard in '+T('Teaching moves')+'. Those ideas are suggestions only, not a complete list.',",
   "soon:'For CRA ideas for one standard, open the standard in '+T('Teaching moves')+': tools and models for each stage, a drawn diagram, a worked example and a printable student template. Those ideas are suggestions only, not a complete list.',"),
  # Eureka: Quick tour line
  ("concrete–representational–abstract models, tiered probing questions and student sentence stems.`",
-  "concrete–representational–abstract models with a drawn diagram, a worked example and a printable student template, tiered probing questions and student sentence stems.`"),
+  "concrete–representational–abstract models with a drawn diagram, a worked example and a printable student template with an exemplar, tiered probing questions and student sentence stems.`"),
  # Eureka: Teaching moves topic
  ("`Start with <b>Look-fors at a glance</b>, then read the misconceptions, CRA models, tiered questions and sentence stems.`,",
   "`Start with <b>Look-fors at a glance</b>, then read the misconceptions, CRA models, tiered questions and sentence stems.`,\n"
-  "   `Under CRA, a drawn diagram shows the representational step and a worked example shows the abstract step. The caption names the lesson that teaches the standard. <b>Print student template</b> makes a one-page sheet where students draw their own model and write the equation.`,"),
+  "   `Under CRA, a drawn diagram shows the representational step and a worked example shows the abstract step. The caption names the lesson that teaches the standard. <b>Print student template</b> makes a one-page sheet where students draw their own model and write the equation. <b>Print exemplar</b> shows one possible completed page.`,"),
 ]
 hits = 0
 for a, b in HELPS:
