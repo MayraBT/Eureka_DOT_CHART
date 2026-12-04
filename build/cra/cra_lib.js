@@ -255,7 +255,8 @@ const DG=(()=>{
     const le=o.labEvery||1;
     for(let i=0;i<=nx;i++){ const v=o.xmin+i*(o.xstep||1); if(v!==0&&i%le===0||(v===0&&o.ymin>=0)) g+=t(X(v),Y(ax)+18,+v.toFixed(2),{fs:12}); }
     for(let j=0;j<=ny;j++){ const v=o.ymin+j*(o.ystep||1); if(v!==0&&j%le===0) g+=t(X(ay)-8,Y(v)+4,+v.toFixed(2),{a:'end',fs:12}); }
-    (o.lines||[]).forEach(L=>{ g+=`<polyline points="${L.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${L.c||TEAL}" stroke-width="2.6"/>`; if(L.lab){ const at=L.at||L.pts[L.pts.length-1]; g+=t(X(at[0])+(L.at?0:-6),Y(at[1])+(L.at?0:-8),L.lab,{a:L.at?'start':'end',fs:14,b:true,c:L.c||TEAL}); } });
+    (o.polys||[]).forEach(P=>{ g+=`<polygon points="${P.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="${P.f||SH}" fill-opacity="${P.op||.7}" stroke="${P.s||INK}" stroke-width="2"${P.dash?' stroke-dasharray="6 4"':''}/>`; (P.labs||[]).forEach((L,i)=>{ if(!L) return; const q=P.pts[i], off=P.off&&P.off[i]||[-8,-8]; g+=`<text x="${X(q[0])+off[0]}" y="${Y(q[1])+off[1]}" text-anchor="middle" font-size="13" font-weight="700" fill="${P.s||INK}" paint-order="stroke" stroke="#fff" stroke-width="4">${L}</text>`; }); });
+    (o.lines||[]).forEach(L=>{ g+=`<polyline points="${L.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${L.c||TEAL}" stroke-width="2.6"${L.dash?' stroke-dasharray="8 5"':''}/>`; if(L.lab){ const at=L.at||L.pts[L.pts.length-1]; g+=t(X(at[0])+(L.at?0:-6),Y(at[1])+(L.at?0:-8),L.lab,{a:L.at?'start':'end',fs:14,b:true,c:L.c||TEAL}); } });
     (o.points||[]).forEach(p=>{ if(p.dash){ g+=line(X(p.x),Y(p.y),X(p.x),Y(ax),{c:GOLD,w:1.6,dash:'4 3'})+line(X(p.x),Y(p.y),X(ay),Y(p.y),{c:GOLD,w:1.6,dash:'4 3'}); }
       g+=circ(X(p.x),Y(p.y),5.5,{f:p.c||TEAL,s:p.c||TEAL}); if(p.lab){ const la=p.la||'r', L=la.includes('l'), dn=la.includes('b'); g+=`<text x="${X(p.x)+(L?-9:9)}" y="${Y(p.y)+(dn?19:-9)}" text-anchor="${L?'end':'start'}" font-size="13" font-weight="700" fill="${p.c||TEAL}" paint-order="stroke" stroke="#fff" stroke-width="4">${p.lab}</text>`; } });
     if(o.xlab) g+=t(x0+nx*c/2,H-8,o.xlab,{fs:13,b:true,c:GR});
@@ -314,7 +315,7 @@ const DG=(()=>{
     o.sets.forEach((s,i)=>{ const e=E[i], nx=E[i+1]; const top=e.cy-e.ry, y= nx? (top+(nx.cy-nx.ry))/2+8 : e.cy+18;
       const half=e.rx*Math.sqrt(Math.max(0,1-((y-e.cy)/e.ry)**2))*0.78, n=s.nums.length;
       g+=t(e.cx,top+(nx?16:e.ry*0.55),s.lab,{fs:13,b:true,c:'#3d4a5c'});
-      s.nums.forEach((v,k)=>{ const x=n===1?e.cx:e.cx-half+2*half*k/(n-1); g+=lab(x,nx?y+10:y,v,{fs:15,b:true,c:TEAL}); }); });
+      s.nums.forEach((v,k)=>{ const x=n===1?(nx?e.cx-half*0.55:e.cx):e.cx-half+2*half*k/(n-1); g+=lab(x,nx?y+10:y,v,{fs:15,b:true,c:TEAL}); }); });
     return svg(W,H,g); }
 
   /* ---- tree diagram ---- o:{levels:[[labels of stage 1],[labels of stage 2]], outcome:(a,b)=>string} */
@@ -419,6 +420,38 @@ const DG=(()=>{
   function numChart(o){ const c=o.c||40, rows=o.rows||3; let g='';
     for(let r=0;r<rows;r++) for(let k=0;k<10;k++){ const n=o.start+r*10+k, h=(o.hi||{})[n]; g+=rect(4+k*c,4+r*c,c,c,{f:h==='g'?'#fde9b0':h==='t'?SH:'#fff',w:1.2})+t(4+k*c+c/2,4+r*c+c/2+5,n,{fs:14,b:!!h}); }
     return svg(8+10*c,8+rows*c,g); }
-  return {numChart,qp,tenFrame,bond,clock,ruler,picto,cubes,svg,t,frac,lab,line,rect,circ,nl,stack,numberLine,tape,grid,area,groups,table,pv,bars,dotplot,poly,dotPaper,money,tri,beaker,pairs,sortSolids,blank,ineq,dnl,ratioTable,coord,counters,hundred,boxplot,histo,ftree,flow,venn,tree,pie,circleRD,tiles,solidPair,angles,arrowVec,TEAL,GOLD,INK};
+  /* ---- cylinder, cone or sphere sketch ---- o:{kind:'cyl'|'cone'|'sphere', r, h, labR, labH, x0} */
+  function solid3(o){ const R=o.r||60, H=o.h||130, e=R*0.32, cx=(o.x0||20)+R, top=26, bot=top+H; let g='';
+    if(o.kind==='sphere'){ const cy=top+R; g+=circ(cx,cy,R,{f:SH,w:2})+`<path d="M${cx-R} ${cy} A${R} ${e} 0 0 0 ${cx+R} ${cy}" fill="none" stroke="${INK}" stroke-width="1.6"/>`+`<path d="M${cx-R} ${cy} A${R} ${e} 0 0 1 ${cx+R} ${cy}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="5 4"/>`+line(cx,cy,cx+R,cy,{c:TEAL,w:2.2})+circ(cx,cy,3,{f:INK,s:INK})+(o.labR?t(cx+R/2,cy+20,o.labR,{fs:14,b:true,c:TEAL}):''); return svg(cx+R+30,top+2*R+20,g); }
+    g+=`<ellipse cx="${cx}" cy="${bot}" rx="${R}" ry="${e}" fill="#fde9b0" stroke="${INK}" stroke-width="1.8"/>`;
+    g+=`<path d="M${cx-R} ${bot} A${R} ${e} 0 0 1 ${cx+R} ${bot}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+    if(o.kind==='cone') g+=`<path d="M${cx-R} ${bot} L${cx} ${top} L${cx+R} ${bot}" fill="${SH}" fill-opacity=".55" stroke="${INK}" stroke-width="2"/>`;
+    else g+=`<path d="M${cx-R} ${top} L${cx-R} ${bot} A${R} ${e} 0 0 0 ${cx+R} ${bot} L${cx+R} ${top}" fill="${SH}" fill-opacity=".55" stroke="${INK}" stroke-width="2"/><ellipse cx="${cx}" cy="${top}" rx="${R}" ry="${e}" fill="#eef8f7" stroke="${INK}" stroke-width="2"/>`;
+    g+=`<path d="M${cx-R} ${bot} A${R} ${e} 0 0 0 ${cx+R} ${bot}" fill="none" stroke="${INK}" stroke-width="2"/>`;
+    g+=line(cx,bot,cx+R,bot,{c:TEAL,w:2.2})+circ(cx,bot,3,{f:INK,s:INK})+line(cx,bot,cx,top,{c:GOLD,w:2,dash:'6 4'});
+    if(o.labR) g+=t(cx+R/2,bot+e+18,o.labR,{fs:14,b:true,c:TEAL}); if(o.labH) g+=t(cx+8,(top+bot)/2,o.labH,{a:'start',fs:14,b:true,c:GOLD}); if(o.name) g+=t(cx,bot+e+40,o.name,{fs:14,b:true});
+    return svg(cx+R+40,bot+e+(o.name?48:28),g); }
+  /* ---- mapping diagram ---- o:{ins,outs,arrows:[[i,j]],bad:i} */
+  function mapping(o){ const n=Math.max(o.ins.length,o.outs.length), H=40+n*34; let g=`<ellipse cx="70" cy="${H/2}" rx="44" ry="${H/2-8}" fill="#eef8f7" stroke="${INK}" stroke-width="1.8"/><ellipse cx="270" cy="${H/2}" rx="44" ry="${H/2-8}" fill="#fff8e6" stroke="${INK}" stroke-width="1.8"/>`;
+    const Y=(k,m)=>H/2+(k-(m-1)/2)*34; o.ins.forEach((v,k)=>{ g+=t(70,Y(k,o.ins.length)+5,v,{fs:15,b:true,c:o.bad===k?'#b42318':INK}); }); o.outs.forEach((v,k)=>{ g+=t(270,Y(k,o.outs.length)+5,v,{fs:15,b:true}); });
+    o.arrows.forEach(([i,j])=>{ const y1=Y(i,o.ins.length), y2=Y(j,o.outs.length), c=o.bad===i?'#b42318':TEAL; g+=line(88,y1,250,y2,{c,w:1.8})+arrowVec(250,y2,162,y2-y1,c); });
+    g+=t(70,H+14,o.inLab||'input',{fs:13,b:true,c:GR})+t(270,H+14,o.outLab||'output',{fs:13,b:true,c:GR}); return svg(340,H+22,g); }
+  /* ---- right triangle with squares on its sides ---- o:{a,b,u} */
+  function pyth(o){ const u=o.u||20, a=o.a, b=o.b, x0=20+a*u, y0=20+(a+b)*u, A=a*u, Bv=b*u; let g='';
+    const poly=(pts,f)=>`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${f}" stroke="${INK}" stroke-width="1.6"/>`;
+    g+=poly([[x0,y0],[x0-A,y0],[x0-A,y0-A],[x0,y0-A]],SH)+poly([[x0,y0],[x0+Bv,y0],[x0+Bv,y0+Bv],[x0,y0+Bv]],SH2)+poly([[x0,y0-A],[x0+Bv,y0],[x0+Bv+A,y0-Bv],[x0+A,y0-A-Bv]],'#e6e1f5');
+    g+=`<polygon points="${x0},${y0} ${x0+Bv},${y0} ${x0},${y0-A}" fill="#fff" stroke="${INK}" stroke-width="2.4"/><path d="M${x0+12} ${y0} L${x0+12} ${y0-12} L${x0} ${y0-12}" fill="none" stroke="${INK}" stroke-width="1.4"/>`;
+    g+=t(x0-A/2,y0-A/2+5,o.la||`a² = ${a*a}`,{fs:14,b:true})+t(x0+Bv/2,y0+Bv/2+5,o.lb||`b² = ${b*b}`,{fs:14,b:true})+t(x0+(A+Bv)/2,y0-(A+Bv)/2+5,o.lc||`c² = ${a*a+b*b}`,{fs:14,b:true});
+    g+=t(x0+6,y0-A/2+5,a,{a:'start',fs:13,b:true,c:TEAL})+t(x0+Bv/2,y0-6,b,{fs:13,b:true,c:TEAL});
+    return svg(x0+(a+b)*u+20,y0+Bv+20,g); }
+  /* ---- parallel lines cut by a transversal ---- */
+  function transversal(o={}){ const g0=[60,90], g1=[60,190]; let g=line(30,90,470,90,{w:2.2})+line(30,190,470,190,{w:2.2})+arrowVec(478,90,1,0,INK)+arrowVec(478,190,1,0,INK);
+    const P1=[230,90], P2=[170,190]; g+=line(260,40,140,240,{w:2.2});
+    const arc=(p,a0,a1,c)=>{ const r=24, s=[p[0]+r*Math.cos(a0),p[1]+r*Math.sin(a0)], e=[p[0]+r*Math.cos(a1),p[1]+r*Math.sin(a1)]; return `<path d="M${s[0]} ${s[1]} A${r} ${r} 0 0 1 ${e[0]} ${e[1]}" fill="none" stroke="${c}" stroke-width="2.6"/>`; };
+    const ang=Math.atan2(-100,60); /* direction up the transversal */
+    g+=arc(P1,ang,0,TEAL)+arc(P2,ang,0,TEAL)+arc(P1,Math.PI,ang+Math.PI*2,GOLD)+arc(P2,Math.PI,ang+Math.PI*2,GOLD);
+    g+=t(P1[0]+30,P1[1]-14,o.a||'1',{fs:14,b:true,c:TEAL})+t(P2[0]+30,P2[1]-14,o.b||'5',{fs:14,b:true,c:TEAL})+t(P1[0]-34,P1[1]-8,o.c||'2',{fs:14,b:true,c:GOLD})+t(P2[0]-34,P2[1]-8,o.d||'6',{fs:14,b:true,c:GOLD});
+    return svg(500,250,g); }
+  return {solid3,mapping,pyth,transversal,numChart,qp,tenFrame,bond,clock,ruler,picto,cubes,svg,t,frac,lab,line,rect,circ,nl,stack,numberLine,tape,grid,area,groups,table,pv,bars,dotplot,poly,dotPaper,money,tri,beaker,pairs,sortSolids,blank,ineq,dnl,ratioTable,coord,counters,hundred,boxplot,histo,ftree,flow,venn,tree,pie,circleRD,tiles,solidPair,angles,arrowVec,TEAL,GOLD,INK};
 })();
 const sf=(n,d)=>`<span class="sfr"><span>${n}</span><span>${d}</span></span>`;

@@ -43,5 +43,29 @@ css = '''
   @media print{.tplbtn{display:none}.cravis{grid-template-columns:3fr 2fr!important;break-inside:avoid}}
 </style>'''
 s = s.replace('</style>', css, 1)
+# How to use: describe the diagram, worked example and student template
+HELPS = [
+ # Carnegie: Quick tour line
+ ("what concrete–representational–abstract looks like, assessing",
+  "what concrete–representational–abstract looks like (with a drawn diagram, a worked example and a printable student template), assessing"),
+ # Carnegie: Teaching moves topic
+ ("<b>Concrete → Representational → Abstract</b>: possible tools and models for each stage, and what connected student work can look like.`,",
+  "<b>Concrete → Representational → Abstract</b>: possible tools and models for each stage, and what connected student work can look like.`,\n"
+  "   `Under CRA, a drawn diagram shows the representational step and a worked example shows the abstract step. The caption names the lesson that teaches the standard. <b>Print student template</b> makes a one-page sheet where students draw their own model and write the equation.`,"),
+ # Carnegie: CRA topic
+ ("soon:'For CRA ideas for one standard (tools, models, and how student work connects them), open the standard in '+T('Teaching moves')+'. Those ideas are suggestions only, not a complete list.',",
+  "soon:'For CRA ideas for one standard, open the standard in '+T('Teaching moves')+': tools and models for each stage, a drawn diagram, a worked example and a printable student template. Those ideas are suggestions only, not a complete list.',"),
+ # Eureka: Quick tour line
+ ("concrete–representational–abstract models, tiered probing questions and student sentence stems.`",
+  "concrete–representational–abstract models with a drawn diagram, a worked example and a printable student template, tiered probing questions and student sentence stems.`"),
+ # Eureka: Teaching moves topic
+ ("`Start with <b>Look-fors at a glance</b>, then read the misconceptions, CRA models, tiered questions and sentence stems.`,",
+  "`Start with <b>Look-fors at a glance</b>, then read the misconceptions, CRA models, tiered questions and sentence stems.`,\n"
+  "   `Under CRA, a drawn diagram shows the representational step and a worked example shows the abstract step. The caption names the lesson that teaches the standard. <b>Print student template</b> makes a one-page sheet where students draw their own model and write the equation.`,"),
+]
+hits = 0
+for a, b in HELPS:
+    if a in s: s = s.replace(a, b, 1); hits += 1
+print('cra_vis help lines updated:', hits)
 open(f, 'w').write(s)
 print('cra_vis', f, grades, 'missing ' + str(fails) if fails else 'ok')

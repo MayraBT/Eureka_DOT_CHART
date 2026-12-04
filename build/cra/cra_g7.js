@@ -168,7 +168,7 @@ Object.assign(CRA_VIS,{
   tpl:T('Net Worth Statement',['List assets with their values.','List liabilities with amounts owed.','Total each column and find net worth.'],()=>B.table(['Assets','Value','Liabilities','Amount owed'],8),1)},
 '7.13D':{rep:()=>DG.table({head:['Category','Monthly','Yearly'],rows:[['housing','$1,200','$14,400'],['food','$700','$8,400'],['child care','$600','$7,200'],['transportation','$500','$6,000'],['health care','$400','$4,800'],['other','$300','$3,600'],['Total','$3,700','$44,400']],cw:[160,110,110],hi:[6]}),
   cap:'Sample results from a family budget estimator.',les:'auto',
-  work:`<p>Full-time work is about 40 hours × 52 weeks = 2,080 hours a year.</p><p class="weq">$44,400 ÷ 2,080 ≈ $21.35/hour</p>`,
+  work:`<p>Full-time work is about 40 hours × 52 weeks = 2,080 hours a year.</p><p class="weq">$44,400 ÷ 2,080 ≈ $21.35 per hour</p>`,
   tpl:T('Family Budget Estimator',['Record each category from the estimator, monthly and yearly.','Find the totals.','Find the hourly wage needed.'],()=>B.table(['Category','Monthly','Yearly'],8),2)},
 '7.13E':{rep:()=>DG.table({head:['Year','Simple interest','Compound interest'],rows:[['0','$1,000.00','$1,000.00'],['1','$1,050.00','$1,050.00'],['2','$1,100.00','$1,102.50'],['3','$1,150.00','$1,157.63']],cw:[80,160,180]}),
   cap:'$1,000 at 5% a year: simple interest grows by the same amount; compound interest earns interest on interest.',les:'auto',
