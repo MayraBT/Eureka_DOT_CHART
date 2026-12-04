@@ -48,6 +48,8 @@ function craExemplarHtml(code){
 function craAnchorHtml(code){
   const v=CRA_VIS[code]; if(!v||!v.tpl) return ''; const t=v.tpl; let rep=''; try{ rep=v.rep(); }catch(e){ return ''; }
   const m=(typeof MOVES_IDX!=='undefined'&&MOVES_IDX.get(code))||{}; const es=typeof ES_ST!=='undefined'?ES_ST:null;
+  const voc=(typeof CRA_VOC!=='undefined'&&CRA_VOC[code])||[];
+  const kw=voc.length?`<div class="kw"><b>Key words</b>${voc.map(x=>{const [e,sp]=x.split('|');return `<span>${esc(e)}${sp?` <i lang="es">${esc(sp)}</i>`:''}</span>`;}).join('')}</div>`:'';
   const stems=(m.stems||[]).slice(0,3).map(x=>`<li>${esc(x)}${es&&es[x]?`<span class="es" lang="es">${esc(es[x])}</span>`:''}</li>`).join('');
   const css=`@page{size:letter landscape;margin:0.4in}*{box-sizing:border-box}body{font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;margin:0}
     .pg{border:3px solid #1f3a5f;border-radius:14px;padding:14px 18px;height:7.6in;width:10.15in;display:flex;flex-direction:column}
@@ -67,9 +69,10 @@ function craAnchorHtml(code){
     .talk{--c:#2f7d32}.talk ul{margin:0;padding-left:20px}.talk li{margin:3px 0}.es{display:block;color:#555;font-style:italic;font-size:.87em}
     .sfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.85em}.sfr span:first-child{border-bottom:1.3px solid currentColor;padding:0 2px}
     table{border-collapse:collapse}
+    .kw{display:flex;flex-wrap:wrap;gap:5px 7px;align-items:center;margin:-4px 0 10px}.kw b{font:400 20px 'Patrick Hand','Segoe Print',cursive;color:#b5462a;margin-right:4px}.kw span{border:1.5px solid #b5462a;border-radius:999px;padding:1px 10px;font-size:13.5px;font-weight:600}.kw i{font-weight:400;color:#555}
     .wide .grid{grid-template-columns:1fr;grid-template-rows:auto 1fr}.wide .model{--mh:3.4in}.wide .side{flex-direction:row}.wide .side .box{flex:1 1 0}`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(t.title)} · Anchor chart</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"><style>${css}</style></head><body><div class="pg">
-    <header><h1>${esc(t.title)}</h1><span class="code">${code}</span></header>${m.d?`<p class="teks">${esc(m.d)}</p>`:''}
+    <header><h1>${esc(t.title)}</h1><span class="code">${code}</span></header>${m.d?`<p class="teks">${esc(m.d)}</p>`:''}${kw}
     <div class="grid"><section class="box model"><h2>Model it</h2><div class="fig">${rep}</div><p>${v.cap}</p></section>
       <div class="side"><section class="box steps"><h2>Steps</h2><ol>${t.steps.map(x=>x.replace(/ below\b/g,'').replace(/ Write the unit fraction you used on the blank to the left of each line\./,'')).map(x=>`<li>${x}</li>`).join('')}</ol></section>
         <section class="box ex"><h2>Example</h2>${v.work}</section>

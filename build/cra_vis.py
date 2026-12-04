@@ -18,8 +18,8 @@ fails = []
 old = '<p class="crlook"><b>Look for on a walk:</b> ${esc(m.cra.look)}</p>'
 if old not in s: fails.append('crlook')
 s = s.replace(old, '${craVis(m.code)}' + old, 1)
-js = MARK + '\nconst CRA_VIS={};\n' + open(os.path.join(D, 'cra_lib.js')).read() + '\n' + \
-     ''.join(open(os.path.join(D, f'cra_{g}.js')).read() + '\n' for g in grades) + open(os.path.join(D, 'cra_engine.js')).read()
+js = MARK + '\nconst CRA_VIS={},CRA_VOC={};\n' + open(os.path.join(D, 'cra_lib.js')).read() + '\n' + \
+     ''.join(open(os.path.join(D, f'cra_{g}.js')).read() + '\n' + (open(os.path.join(D, f'voc_{g}.js')).read() + '\n' if os.path.exists(os.path.join(D, f'voc_{g}.js')) else '') for g in grades) + open(os.path.join(D, 'cra_engine.js')).read()
 s = s.replace('</script>', js + '</script>', 1)
 css = '''
   /* CRA diagrams (cra-vis) */
