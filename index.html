@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eureka TEKS Lookup</title>
+<title>Internal · Eureka TEKS Lookup</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -594,8 +594,9 @@
   @media (max-width:820px){.cravis{grid-template-columns:1fr}.cravis>*+*{border-left:0;border-top:1px solid var(--line)}}
   @media print{.tplbtn{display:none}.cravis{grid-template-columns:3fr 2fr!important;break-inside:avoid}}
 </style>
-<style id="smc-css">.smch{margin:10px 0 4px;font-size:14px}.smch a{color:var(--navy,#1f3a5f)}.smcw{margin:4px 0 0;padding-left:18px;font-size:13.5px}.smcw li{margin:2px 0}.smcw .pc{display:inline-block;min-width:52px;font-weight:600;color:#b4231a}.smco{margin-top:4px}.smc .sfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.85em}.smc .sfr span:first-child{border-bottom:1.3px solid currentColor;padding:0 2px}</style></head>
+<style id="smc-css">.smch{margin:10px 0 4px;font-size:14px}.smch a{color:var(--navy,#1f3a5f)}.smcw{margin:4px 0 0;padding-left:18px;font-size:13.5px}.smcw li{margin:2px 0}.smcw .pc{display:inline-block;min-width:52px;font-weight:600;color:#b4231a}.smco{margin-top:4px}.smc .sfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.85em}.smc .sfr span:first-child{border-bottom:1.3px solid currentColor;padding:0 2px}</style><style id="internal-css">#internalBar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;background:#1f2a44;color:#fff;padding:7px 24px;font-size:13.5px;letter-spacing:.01em}#internalBar b{text-transform:uppercase;letter-spacing:.08em;font-size:12.5px;background:#f2b705;color:#1f2a44;border-radius:4px;padding:2px 8px}#internalBar span{opacity:.9}@media print{#internalBar{background:none;color:#000;border-bottom:1px solid #000}}</style></head>
 <body>
+<div id="internalBar" role="note"><b>Internal · Mathematics Department</b><span>Coordinator version with district data. Not for campus distribution.</span></div>
 <header>
   <h1 id="ttl">Grade 3 Eureka · TEKS Lookup<small id="subttl">Eureka Math TEKS Edition · standards ↔ lessons</small></h1>
   <label class="course"><span class="vh">Grade</span><select id="courseSel" aria-label="Grade"><option value="gk">Kindergarten</option><option value="g1">Grade 1</option><option value="g2">Grade 2</option><option value="g3">Grade 3</option><option value="g4">Grade 4</option><option value="g5">Grade 5</option></select></label>
@@ -3768,7 +3769,7 @@ function loadCourse(k,keepSel=true){
   $('courseSel').value=k;
   $('ttl').firstChild.nodeValue=COURSE.title;
   $('subttl').textContent=SUB[k];
-  document.title=COURSE.title;
+  document.title='Internal · '+COURSE.title;
   $('legend').innerHTML=legendHTML(); $('foot').innerHTML=FOOT[k];
   { const hs=false; const pb=document.querySelector('.tabs button[data-view="perf"]'); pb.querySelector('.tn').textContent=hs?'Example items':'STAAR performance'; pb.querySelector('.th').textContent=hs?'ACP Example sets':'Released items'; pb.title=hs?'Example items — ACP Example sets 2025-26':'STAAR performance — Released items'; $('pIntro').textContent=hs?'Dallas ISD ACP Example items (2025-26), by TEKS. These are example items: they do not appear on the ACP. Click a code to open it.':'Statewide percent correct on each released STAAR item (2025 and 2026), by TEKS, with Dallas ISD 2026 results in purple. Click a column header to sort; click a code to open it.'; $('pLow').parentElement.style.display=hs?'none':''; $('pBelowWrap').style.display=hs?'none':''; $('pPtsWrap').style.display=hs?'none':''; $('fTEwrap').style.display=hs?'none':''; if(hs) $('fTE').checked=false; $('pCrWrap').style.display=hs?'none':''; $('fTestLab').textContent=hs?'Has an ACP Example item':'Tested on 2025 or 2026 STAAR'; }
   $('f7wrap').style.display='none'; $('f7').checked=false;
