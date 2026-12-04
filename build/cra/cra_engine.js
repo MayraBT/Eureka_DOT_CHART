@@ -58,3 +58,23 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button.tplbtn[data-tpl]'); if(t){ craTemplate(t.dataset.tpl); return; }
   const l=e.target.closest('.cravis button.lk'); if(l) openLesson(l.dataset.id);
 });
+/* stack slash fractions (3/4, y/x, (x + 1)/(x − 2)) in the Teaching moves text as it renders */
+(()=>{
+  const U='(?:in|ft|yd|mi|cm|mm|m|km)', N='(?:\\d+(?:\\.\\d+)?|x)', P='\\((?:[^()\\/]|\\([^()\\/]{0,20}\\)){1,40}\\)!?', V='\\d*π|√\\d+|\\d+°|\\d+!|[a-z]!|\\d+\\.\\d+|[A-Z]{2}|\\d+[A-Za-z]|Δ[a-z]|[a-z][²³⁴⁵⁶⁷⁸⁹]+|\\d+|[a-zA-Z]';
+  const RXS=[new RegExp('(^|[^\\w\\/.])('+N+' '+U+') ?\\/ ?('+N+' '+U+')(?![\\w\\/])','g'),
+    new RegExp('(^|[^\\w\\/.])('+V+'|rise|part|favorable|count|percent|image|small|large|'+P+') ?\\/ ?('+V+'|run|whole|total|original|large|small|'+P+')(?![\\w\\/])','g')];
+  const un=x=>x[0]==='('&&x[x.length-1]===')'?x.slice(1,-1):x;
+  function stack(root){ RXS.forEach(RX=>stack1(root,RX)); }
+  function stack1(root,RX){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{ const p=n.parentElement; if(!p||p.closest('.cravis,svg,.sfr,script,style,textarea,input')) return NodeFilter.FILTER_REJECT; RX.lastIndex=0; return RX.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+    const list=[]; while(w.nextNode()) list.push(w.currentNode);
+    list.forEach(n=>{ const f=document.createDocumentFragment(); let last=0, s=n.nodeValue, m; RX.lastIndex=0;
+      while((m=RX.exec(s))){ const st=m.index+m[1].length; f.appendChild(document.createTextNode(s.slice(last,st)));
+        const sp=document.createElement('span'); sp.className='sfr'; const a=document.createElement('span'), b=document.createElement('span'); a.textContent=un(m[2]); b.textContent=un(m[3]); sp.append(a,b); f.appendChild(sp); last=RX.lastIndex; }
+      f.appendChild(document.createTextNode(s.slice(last))); n.replaceWith(f); });
+  }
+  function hook(){ const el=document.getElementById('mvDetail'); if(!el) return; let busy=false;
+    const ob=new MutationObserver(()=>{ if(busy) return; busy=true; ob.disconnect(); try{ stack(el); } finally { ob.observe(el,{childList:true,subtree:true}); busy=false; } });
+    stack(el); ob.observe(el,{childList:true,subtree:true}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',hook); else hook();
+})();
