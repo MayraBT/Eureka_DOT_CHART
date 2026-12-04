@@ -10,7 +10,7 @@ function craVis(code){
   return `<div class="cravis">
     <figure class="crfig"><b class="crh"><span>R</span>What it looks like</b>${rep}<figcaption>${v.cap}${les}</figcaption></figure>
     <div class="crwork"><b class="crh"><span>A</span>Worked example</b>${v.work}
-      ${v.tpl?`<div class="tplrow"><button class="tplbtn" data-tpl="${code}">Print student template</button><button class="tplbtn ex" data-ex="${code}">Print exemplar</button></div>`:''}</div>
+      ${v.tpl?`<div class="tplrow"><button class="tplbtn" data-tpl="${code}">Print student template</button><button class="tplbtn ex" data-ex="${code}">Print exemplar</button><button class="tplbtn an" data-an="${code}">Print anchor chart</button></div>`:''}</div>
   </div>`;
 }
 function craTemplateHtml(code){
@@ -44,6 +44,43 @@ function craExemplarHtml(code){
     <p><b>My work:</b></p><div class="hand">${v.work}</div>
     <p class="ft">${code} · TEKS Lookup exemplar: one possible completed student page</p></body></html>`;
 }
+/* anchor chart: one landscape page per standard, a model to build with the class */
+function craAnchorHtml(code){
+  const v=CRA_VIS[code]; if(!v||!v.tpl) return ''; const t=v.tpl; let rep=''; try{ rep=v.rep(); }catch(e){ return ''; }
+  const m=(typeof MOVES_IDX!=='undefined'&&MOVES_IDX.get(code))||{}; const es=typeof ES_ST!=='undefined'?ES_ST:null;
+  const stems=(m.stems||[]).slice(0,3).map(x=>`<li>${esc(x)}${es&&es[x]?`<span class="es" lang="es">${esc(es[x])}</span>`:''}</li>`).join('');
+  const css=`@page{size:letter landscape;margin:0.4in}*{box-sizing:border-box}body{font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1b1b;margin:0}
+    .pg{border:3px solid #1f3a5f;border-radius:14px;padding:14px 18px;height:7.6in;width:10.15in;display:flex;flex-direction:column}
+    header{display:flex;align-items:baseline;gap:14px;border-bottom:3px dashed #e07a2e;padding-bottom:8px;margin-bottom:12px}
+    h1{font:700 34px/1.1 'Patrick Hand','Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive;color:#1f3a5f;margin:0;flex:1;font-size:38px}
+    .code{font-weight:700;font-size:15px;color:#fff;background:#1f3a5f;border-radius:6px;padding:3px 9px;white-space:nowrap}
+    .teks{font-size:12.5px;color:#444;margin:-6px 0 10px}
+    .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;flex:1;min-height:0}
+    .box{border:2px solid var(--c);border-radius:12px;padding:10px 12px;position:relative;min-height:0;overflow:hidden}
+    .box h2{font:400 23px 'Patrick Hand','Segoe Print','Bradley Hand','Chalkboard SE','Comic Sans MS',cursive;color:var(--c);margin:0 0 6px}
+    .model{--c:#0f7c80;display:flex;flex-direction:column}.model .fig{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px}.model svg{width:100%!important;height:auto!important;max-height:var(--mh,4.9in);display:block;margin:0 auto}.model svg+svg,.model .duo svg{max-height:calc(var(--mh,4.9in)/2)}.model .duo svg{width:auto!important;max-width:48%}
+    .duo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-start}
+    .model p{font-size:13.5px;margin:auto 0 0;color:#333}
+    .side{display:flex;flex-direction:column;gap:12px;min-height:0}
+    .steps{--c:#e07a2e}.steps ol{margin:0;padding-left:22px}.steps li{margin:3px 0}
+    .ex{--c:#7a4fb0}.ex p{margin:0 0 4px}.ex .weq{font-size:1.25em;font-weight:600}
+    .talk{--c:#2f7d32}.talk ul{margin:0;padding-left:20px}.talk li{margin:3px 0}.es{display:block;color:#555;font-style:italic;font-size:.87em}
+    .sfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.85em}.sfr span:first-child{border-bottom:1.3px solid currentColor;padding:0 2px}
+    table{border-collapse:collapse}
+    .wide .grid{grid-template-columns:1fr;grid-template-rows:auto 1fr}.wide .model{--mh:3.4in}.wide .side{flex-direction:row}.wide .side .box{flex:1 1 0}`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(t.title)} · Anchor chart</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"><style>${css}</style></head><body><div class="pg">
+    <header><h1>${esc(t.title)}</h1><span class="code">${code}</span></header>${m.d?`<p class="teks">${esc(m.d)}</p>`:''}
+    <div class="grid"><section class="box model"><h2>Model it</h2><div class="fig">${rep}</div><p>${v.cap}</p></section>
+      <div class="side"><section class="box steps"><h2>Steps</h2><ol>${t.steps.map(x=>x.replace(/ below\b/g,'').replace(/ Write the unit fraction you used on the blank to the left of each line\./,'')).map(x=>`<li>${x}</li>`).join('')}</ol></section>
+        <section class="box ex"><h2>Example</h2>${v.work}</section>
+        ${stems?`<section class="box talk"><h2>Talk about it</h2><ul>${stems}</ul></section>`:''}</div></div>
+  </div><script>(function(){const ov=e=>e.scrollHeight>e.clientHeight+1;
+function run(pg,side,mo){side.style.fontSize='';mo.style.removeProperty('--mh');let f=15;while((ov(pg)||[...side.querySelectorAll('.box')].some(ov))&&f>10){f-=.5;side.style.fontSize=f+'px';}let h=pg.classList.contains('wide')?3.4:4.9;while((ov(mo)||ov(pg))&&h>2){h-=.2;mo.style.setProperty('--mh',h+'in');}return f;}
+function fit(){const pg=document.querySelector('.pg'),side=document.querySelector('.side'),mo=document.querySelector('.model'),fig=mo.querySelector('.fig');
+ if(!pg.dataset.lay){pg.dataset.lay=1;pg.classList.remove('wide');const ch=[...fig.children].reduce((t,c)=>t+c.getBoundingClientRect().height,0);if(ch<fig.clientHeight*0.55){pg.classList.add('wide');if(run(pg,side,mo)<13)pg.classList.remove('wide');}}
+ run(pg,side,mo);}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(fit);addEventListener('beforeprint',fit);})();<\/script></body></html>`;
+}
 function craPrint(html){ if(!html) return;
   const w=window.open(URL.createObjectURL(new Blob([html],{type:'text/html'})),'_blank');
   if(w) w.addEventListener('load',()=>setTimeout(()=>w.print(),300));
@@ -54,6 +91,7 @@ function craTemplate(code){
   if(w) w.addEventListener('load',()=>setTimeout(()=>w.print(),300));
 }
 document.addEventListener('click',e=>{
+  const an=e.target.closest('button.tplbtn[data-an]'); if(an){ craPrint(craAnchorHtml(an.dataset.an)); return; }
   const x=e.target.closest('button.tplbtn[data-ex]'); if(x){ craPrint(craExemplarHtml(x.dataset.ex)); return; }
   const t=e.target.closest('button.tplbtn[data-tpl]'); if(t){ craTemplate(t.dataset.tpl); return; }
   const l=e.target.closest('.cravis button.lk'); if(l) openLesson(l.dataset.id);
