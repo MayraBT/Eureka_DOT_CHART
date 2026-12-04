@@ -1,0 +1,7 @@
+# intermediate build outputs
+build/__pycache__/
+build/out/
+build/data.js
+build/data_moves.js
+build/data_te.js
+build/report_te.txt
