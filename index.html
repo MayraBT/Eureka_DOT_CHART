@@ -3252,10 +3252,10 @@ function vpItems(code,D){
     let its=b.its.slice();
     if(vpSort==='te') its=its.filter(i=>isTE(i.d));
     its.sort((a,c)=>vpSort==='mine'?((a.code===code?0:1)-(c.code===code?0:1)||a.d.pct-c.d.pct):a.d.pct-c.d.pct);
-    const key=b.g, lim=vpAll[key]?its.length:4;
+    const key=b.g; /* vp-own */ let shown=its; if(!vpAll[key]&&its.length>4){ const top=its.slice(0,4); shown=its.filter(i=>top.includes(i)||i.code===code); }
     h+=`<div class="vpcol${b.g===gradeOf(code)?' cur':''}"><div class="vpch">${vpBandName(b.g)}<span>${its.length} item${its.length===1?'':'s'}</span></div>`;
     if(!its.length) h+=`<p class="qs">${vpSort==='te'?'No tech-enhanced item':'No item'}.</p>`;
-    for(const it of its.slice(0,lim)){
+    for(const it of shown){
       const d=it.d, e=it.e, two=d.points===2, tc=d.credit||{};
       h+=`<div class="item vpi${it.code===code?' mine':''}"><details><summary><span class="vpi1"><b>Q${d.q}</b> <span class="qs">${d.year}</span> <span class="mk ${(STD.get(it.code)||{}).type||''}">${it.code}</span></span>`
         +`<span class="vpi2">${esc(d.itemType)}${two?' · 2 pts · % = full credit':''}</span>`
@@ -3266,7 +3266,7 @@ function vpItems(code,D){
         +(d.img?`<img loading="lazy" alt="STAAR ${d.year} ${vpBandName(b.g)} question ${d.q}" src="${d.img}" onerror="this.outerHTML='<p class=&quot;notested&quot;>Item image not found.</p>'">`:'<p class="notested">Item image not available in the tool yet.</p>')
         +`</div></details>${vpItemTaught(it.code)}</div>`;
     }
-    if(its.length>4) h+=`<button class="chip vpmore" data-vall="${key}">${vpAll[key]?'Show fewer':'Show all '+its.length}</button>`;
+    if(its.length>4&&(vpAll[key]||shown.length<its.length)) h+=`<button class="chip vpmore" data-vall="${key}">${vpAll[key]?'Show fewer':`Show all ${its.length} (${its.length-shown.length} more)`}</button>`;
     h+='</div>';
   }
   return h+'</div></div>';
